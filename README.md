@@ -118,3 +118,7 @@ python3 server.py
 ### خامة وجه مستوحاة من عبد الفتاح السيسي
 
 [تحميل PNG وDDS والخرائط المساعدة](El_Sisi_Face_Texture.zip?raw=1) | [الخامة والمعاينة](El_Sisi_Face_Texture/sisi_face_1024.png). تشابه فني مولّد بالذكاء الاصطناعي بتخطيط شبيه GTA IV؛ لا يشمل DFF أو TXD، وقد يحتاج ضبط UV ولم يُختبر داخل MTA.
+
+### خامة وجه مستوحاة من صدام حسين
+
+[تحميل PNG وDDS والخرائط المساعدة](Saddam_Hussein_Face_Texture.zip?raw=1) | [عرض خامة الوجه](Saddam_Hussein_Face_Texture/saddam_face_1024.png). تشابه فني مولّد بالذكاء الاصطناعي بتخطيط شبيه GTA IV؛ لا يشمل DFF أو TXD، وقد يحتاج ضبط UV ولم يُختبر داخل MTA.
