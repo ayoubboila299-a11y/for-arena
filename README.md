@@ -122,3 +122,7 @@ python3 server.py
 ### خامة وجه مستوحاة من صدام حسين
 
 [تحميل PNG وDDS والخرائط المساعدة](Saddam_Hussein_Face_Texture.zip?raw=1) | [عرض خامة الوجه](Saddam_Hussein_Face_Texture/saddam_face_1024.png). تشابه فني مولّد بالذكاء الاصطناعي بتخطيط شبيه GTA IV؛ لا يشمل DFF أو TXD، وقد يحتاج ضبط UV ولم يُختبر داخل MTA.
+
+### خامة وجه مستوحاة من دونالد ترامب
+
+[تحميل PNG وDDS والخرائط المساعدة](Donald_Trump_Face_Texture.zip?raw=1) | [عرض خامة الوجه](Donald_Trump_Face_Texture/trump_face_1024.png). تشابه فني مولّد بالذكاء الاصطناعي بتخطيط شبيه GTA IV؛ لا يشمل DFF أو TXD، وقد يحتاج ضبط UV ولم يُختبر داخل MTA.
