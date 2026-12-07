@@ -25,7 +25,7 @@ def build(start,end):
   z.write(catalog,'catalog.jpg')
   for name in ('gta4_uv_wireframe_1024.png','gta4_uv_wireframe_512.png'):z.write(ROOT/'templates'/name,'templates/'+name)
   z.writestr('manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
-  z.writestr('اقرأني.txt',f'''وجوه رجالية لشخصيات بالغة بقصات قصيرة مستوحاة من الصور المرجعية: {start:02}–{end:02}\n\nPNG ‏1024 و512، DDS ‏512، خرائط normal وspecular تقريبية مشتقة من اللون، شبكة UV وكتالوج. تم الإبقاء على العيون مفتوحة في موضع الوجه.\n\nهذه خامات تصميم وليست سكنات DFF/TXD. التخطيط مستوحى من GTA IV ولا يُضمن تطابقه مع أي موديل؛ اضبط UV للرأس، واستورد الخامة في TXD بالاسم المطابق لمادة DFF، واختبر النتيجة في MTA. لم يتم اختبارها داخل اللعبة أو على موديل أنثى محدد. خرائط normal وspecular تقريبية.\n''')
+  z.writestr('اقرأني.txt',f'''وجوه رجالية لشخصيات بالغة بقصات قصيرة مستوحاة من الصور المرجعية: {start:02}–{end:02}\n\nPNG ‏1024 و512، DDS ‏512، خرائط normal وspecular تقريبية مشتقة من اللون، شبكة UV وكتالوج. تم الإبقاء على العيون مفتوحة في موضع الوجه. رقم 09 يشترك مع 08 في مناطق خارج الوجه، ورقعتا العين المنفصلتان في 15 و16 مأخوذتان من خامات أخرى بعد إصلاحهما.\n\nهذه خامات تصميم وليست سكنات DFF/TXD. التخطيط مستوحى من GTA IV ولا يُضمن تطابقه مع أي موديل؛ اضبط UV للرأس، واستورد الخامة في TXD بالاسم المطابق لمادة DFF، واختبر النتيجة في MTA. لم يتم اختبارها داخل اللعبة أو على موديل محدد. خرائط normal وspecular تقريبية.\n''')
  with zipfile.ZipFile(target) as z:
   assert z.testzip() is None
   for n in ('textures_1024','textures_512','normals_512','specular_512','dds_512'):assert sum(p.startswith(n+'/') for p in z.namelist())==end-start+1
