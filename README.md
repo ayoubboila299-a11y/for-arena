@@ -126,3 +126,7 @@ python3 server.py
 ### خامة وجه مستوحاة من دونالد ترامب
 
 [تحميل PNG وDDS والخرائط المساعدة](Donald_Trump_Face_Texture.zip?raw=1) | [عرض خامة الوجه](Donald_Trump_Face_Texture/trump_face_1024.png). تشابه فني مولّد بالذكاء الاصطناعي بتخطيط شبيه GTA IV؛ لا يشمل DFF أو TXD، وقد يحتاج ضبط UV ولم يُختبر داخل MTA.
+
+### خامات وجوه رجالية بقصات Buzz Cut Fade
+
+[تحميل الدفعة التجريبية 01–10](Men_Buzz_Fade_Faces_01-10.zip?raw=1) | [معاينة وملفات الخامات](Men_Buzz_Fade_Faces/). خامات مستوحاة من ستايل الصور المرجعية؛ تحتاج مطابقة UV للموديل ولم تُختبر داخل MTA.
