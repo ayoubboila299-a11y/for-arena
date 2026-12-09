@@ -1,9 +1,17 @@
 # Experimental repairs to enhanced textures — partial batch
 
-These are **seven experimental proposals**, not a completed fix for all reported IDs, and not the requested remaster of all 25 previous overrides. They have not been tested in GTA SA or MTA. The comparisons are simplified front/back model renders, not in-game screenshots; seams, other angles, animations, lighting and actual loading can expose problems not shown here. In particular, ID 15 still has dark lines on the arms in the preview, and ID 93's feet differ from the original. Do not treat these as verified full fixes.
+These are **15 experimental proposals**, not a completed fix for all reported IDs, and not the requested remaster of all 25 previous overrides. They have not been tested in GTA SA or MTA. The comparisons are simplified front/back model renders, not in-game screenshots; seams, other angles, animations, lighting and actual loading can expose problems not shown here. In particular, ID 15 still has dark lines on the arms in the preview, and ID 93's feet differ from the original. Do not treat these as verified full fixes.
 
 | ID | TXD | Visible issue targeted in preview | Enhanced source of patch |
 |---|---|---|---|
+| 38 | hfori.txd | Shoe on shirt and black forearms | Same enhanced atlas |
+| 41 | hfyst.txd | Shoe sole in hand area | Enhanced ID 93 hands |
+| 78 | wmotr1.txd | Face on shirt | Enhanced ID 14 fabric, darkened |
+| 162 | cwmyhb1.txd | Black hands | Same enhanced atlas (skin, not detailed hands) |
+| 175 | sfr3.txd | Objects on hands / arms | Enhanced ID 110 hands and tattoo |
+| 196 | cwfofr.txd | Black forearms | Same enhanced atlas |
+| 220 | sbmocd.txd | Trouser fabric on lower legs | Same enhanced atlas |
+| 282 | lvpd1.txd | Black upper back | Enhanced ID 288 shirt |
 | 14 | bmori.txd | White forearms | Same enhanced atlas |
 | 15 | bmost.txd | Shoe graphics on trouser legs | Same enhanced atlas |
 | 93 | wfyst.txd | Bare upper torso instead of top | Enhanced ID 122 shirt fabric |
@@ -12,17 +20,17 @@ These are **seven experimental proposals**, not a completed fix for all reported
 | 122 | dnb2.txd | Bare front/shoulders instead of shirt | Same enhanced atlas |
 | 295 | torino.txd | Bare upper arms instead of jacket | Same enhanced atlas |
 
-For each file the main texture starts with the 1024×1024 enhanced image; manually selected areas are painted using fabric or skin from an enhanced image, not the original upscaled texture. This necessarily changes the content of the selected areas rather than retaining every remaster detail there. The blend area percentages and hashes are in `manifest-all.json`; ID 93 borrows a different character's fabric and may not be a perfect stylistic match. Areas outside the blend remain pixel-identical to the enhanced baseline. These edits change atlas pixels, not DFF UV coordinates. Other TXD textures are checked unchanged. The main texture is XRGB32, without mipmaps, as in the base package.
+For each file the main texture starts with the 1024×1024 enhanced image; manually selected areas are painted using fabric or skin from an enhanced image, not the original upscaled texture. This necessarily changes the content of the selected areas rather than retaining every remaster detail there. The blend area percentages and hashes are in `manifest-all.json`; IDs 41, 78, 93, 175 and 282 borrow from other characters, so colour, details and style may differ. ID 162 uses skin sampled from the same atlas, not anatomically detailed hand imagery. ID 38 still has hand texture problems; ID 78 may show a mismatched shirt collar. Areas outside the blend remain pixel-identical to the enhanced baseline. These edits change atlas pixels, not DFF UV coordinates. Other TXD textures are checked unchanged. The main texture is XRGB32, without mipmaps, as in the base package.
 
 The separate `Reported-IDs-original-upscaled` packages are **not** these repairs and are not recommended for this request: they replace the HD atlas with an enlarged original. Previous reviewed/recheck overrides likewise may contain original patches.
 
 ## Use and feedback
 
 1. Back up `gta3.img` and any existing overrides. These are optional tests, not replacements for the whole pack.
-2. Install the original-named base package first. Extract both ZIPs here and replace the matching `.txd` filenames in `gta3.img` **last**, after any older override packs. Existing modloader or MTA server resources may override these files, so verify which file is actually loaded. Do not rename TXDs to numeric IDs.
+2. Install the original-named base package first. Extract all four ZIPs here and replace the matching `.txd` filenames in `gta3.img` **last**, after any older override packs. Existing modloader or MTA server resources may override these files, so verify which file is actually loaded. Do not rename TXDs to numeric IDs.
 3. Inspect `preview-ID.jpg`: original / enhanced baseline / proposed, front and rear. Test in game and revert from the backup if problems occur. Screenshots with the ID, angle, game (single player or MTA) and which overrides are installed help diagnose remaining errors.
 
-The remaining 56 of the 63 uniquely reported IDs are not repaired in this batch; no conclusion is claimed for them. The special-ID loading issue remains separate and unresolved.
+The remaining 48 of the 63 uniquely reported IDs are not repaired in this batch; see `remaining-reported-ids.csv`. The diagnostic `remaining-baseline-previews.pdf` covers the 56 IDs that remained at the start of this second batch, including the eight now addressed. It shows the original and enhanced baseline, not the new proposals. No conclusion is claimed for the unresolved IDs. The special-ID loading issue remains separate and unresolved.
 
 ## Reproduction and checks
 
@@ -31,5 +39,7 @@ The remaining 56 of the 63 uniquely reported IDs are not repaired in this batch;
 ```sh
 python uv_review/tools/build_hd_repairs.py --dragonff /path/to/DragonFF --skins /path/to/PF_Skins --originals /path/to/sa-skins
 ```
+
+Use `--parts 3 4` to rebuild only the second batch.
 
 Sources used: PF_Skins `977b5240074e68013ed0f4e0bb95decb962f6993`; sa-skins `988023bd6721a73b6d4d7febad440f9ea664dfb0`; DragonFF `319847f7803f102c5aa31fa38e8b3284117db40a`. The build checks that each base TXD main texture matches the enhanced PNG, that output pixels match the edited image and that other native textures are byte-identical; then checks ZIP CRC and TXD SHA-256. The existing renderer/TXD writer in `smart_uv.py` is used as a library, not its automatic proposal algorithm.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build seven manually reviewed experimental HD atlas repairs; not an automatic UV tool."""
+"""Build manually reviewed experimental HD atlas repairs; not an automatic UV tool."""
 import argparse, hashlib, importlib.util, json, sys, tempfile, zipfile
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 p = argparse.ArgumentParser()
 p.add_argument('--dragonff', type=Path, required=True)
@@ -11,6 +11,7 @@ p.add_argument('--skins', type=Path, required=True, help='PF_Skins root')
 p.add_argument('--originals', type=Path, required=True, help='sa-skins root')
 p.add_argument('--archives', type=Path, default=Path('new_archives'))
 p.add_argument('--out', type=Path, default=Path('uv_review/hd-repairs'))
+p.add_argument('--parts', type=int, nargs='+', choices=[1,2,3,4], default=[1,2,3,4])
 a = p.parse_args()
 sys.path.insert(0, str(a.dragonff))
 from gtaLib import dff, txd
@@ -25,11 +26,21 @@ entries = {
  117: ('triada','TRIADA','suit fabric replaces mismapped back detail',117),
  122: ('dnb2','DNB2','shirt fabric replaces bare front and shoulders',122),
  295: ('torino','torino','jacket fabric replaces exposed upper arms',295),
+ 41: ('hfyst','HFYST','hands replace shoe sole in hand region',93),
+ 175: ('sfr3','sfr3','enhanced tattoo and hands replace objects on arms and hands',110),
+ 38: ('hfori','hfori','shirt fabric and skin replace shoe and black arm areas',38),
+ 78: ('wmotr1','tramp1','shirt fabric replaces face on torso',14),
+ 162: ('cwmyhb1','CWMYHB1','skin replaces black hand areas',162),
+ 196: ('cwfofr','CWFOFR','skin replaces black forearm areas',196),
+ 220: ('sbmocd','SBMOCD','skin replaces trouser fabric on legs',220),
+ 282: ('lvpd1','lvpd1','shirt fabric replaces black upper back',288),
 }
 
 def make(ident):
     e=Image.open(a.skins/'Authentic_Peds_Remaster'/f'SkinID{ident}.png').convert('RGBA')
     assert e.size == (1024,1024) and e.getchannel('A').getextrema() == (255,255)
+    if ident in (38,41,78,162,175,196,220,282):
+        return make_next(ident,e)
     mask=Image.new('L',e.size); d=ImageDraw.Draw(mask)
     if ident == 14:
         box=(495,252,1024,532); donor=e.crop((10,100,380,420)).resize((529,280),Image.Resampling.LANCZOS)
@@ -54,13 +65,44 @@ def make(ident):
         raise ValueError('pixels changed outside edited area')
     return e, fixed, float((np.asarray(blend)>0).mean()*100)
 
+def make_next(ident,e):
+    # Each operation has explicit, hand-reviewed destination and enhanced donor.
+    m=Image.new('L',e.size);d=ImageDraw.Draw(m);layer=e.copy()
+    def put(box,donor,rect):
+        layer.paste(donor,box[:2]);d.rectangle(rect,fill=255)
+    if ident==38:
+        put((500,790,1024,1024),e.crop((0,790,500,1024)).resize((524,234),Image.Resampling.LANCZOS),(500,790,1023,1023))
+        put((688,455,850,650),e.crop((850,460,1012,655)),(692,460,849,645))
+    elif ident==41:
+        donor=Image.open(a.skins/'Authentic_Peds_Remaster'/'SkinID93.png').convert('RGBA').crop((0,492,408,1024)).resize((408,354),Image.Resampling.LANCZOS)
+        put((0,670,408,1024),donor,(0,670,407,1023))
+    elif ident==175:
+        box=(545,233,1024,680);donor=Image.open(a.skins/'Authentic_Peds_Remaster'/'SkinID110.png').convert('RGBA').crop(box)
+        put(box,donor,(545,233,1023,679))
+    elif ident==78:
+        donor=Image.open(a.skins/'Authentic_Peds_Remaster'/'SkinID14.png').convert('RGBA').crop((560,335,835,475)).resize((142,290),Image.Resampling.LANCZOS)
+        put((218,290,360,580),ImageEnhance.Brightness(donor).enhance(.68),(220,300,357,574))
+    elif ident==162:
+        put((440,0,1024,80),e.crop((0,120,350,200)).resize((584,80),Image.Resampling.LANCZOS),(440,0,1023,77))
+    elif ident==196:
+        put((880,450,1024,700),e.crop((0,168,288,250)).resize((144,250),Image.Resampling.LANCZOS),(882,450,1023,695))
+    elif ident==220:
+        put((0,780,450,1024),e.crop((540,290,810,490)).resize((450,244),Image.Resampling.LANCZOS),(0,780,445,1023))
+    elif ident==282:
+        box=(0,0,590,255);donor=Image.open(a.skins/'Authentic_Peds_Remaster'/'SkinID288.png').convert('RGBA').crop(box)
+        put(box,donor,(0,0,580,245))
+    blend=m.filter(ImageFilter.GaussianBlur(2));fixed=Image.composite(layer,e,blend)
+    if not np.array_equal(np.asarray(fixed)[np.asarray(blend)==0],np.asarray(e)[np.asarray(blend)==0]): raise ValueError('pixels changed outside edited area')
+    return e,fixed,float((np.asarray(blend)>0).mean()*100)
+
 a.out.mkdir(parents=True,exist_ok=True)
 index={}
 for path in sorted(a.archives.glob('GTA-SA-Peds-OriginalNames-*.zip')):
     with zipfile.ZipFile(path) as z:
         for r in json.loads(z.read('manifest.json')): index[r['id']]=(path,r)
 allrows=[]
-for part,ids in [(1,[14,15,93,115]),(2,[117,122,295])]:
+for part,ids in [(1,[14,15,93,115]),(2,[117,122,295]),(3,[38,41,78,162]),(4,[175,196,220,282])]:
+    if part not in a.parts: continue
     path=a.out/f'HD-repairs-experimental-{part:02}.zip'
     rows=[]
     with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
@@ -97,5 +139,11 @@ for part,ids in [(1,[14,15,93,115]),(2,[117,122,295])]:
         for r in rows:
             if hashlib.sha256(z.read('txd/'+r['filename'])).hexdigest()!=r['sha256']: raise ValueError('ZIP mismatch')
     allrows.extend(rows)
-(a.out/'manifest-all.json').write_text(json.dumps(allrows,indent=2)+'\n')
+# Rebuild the combined manifest from all parts present, including untouched parts.
+combined=[]
+for part in range(1,5):
+    path=a.out/f'HD-repairs-experimental-{part:02}.zip'
+    if path.exists():
+        with zipfile.ZipFile(path) as z: combined.extend(json.loads(z.read('manifest.json')))
+(a.out/'manifest-all.json').write_text(json.dumps(combined,indent=2)+'\n')
 print(json.dumps(allrows,indent=2))

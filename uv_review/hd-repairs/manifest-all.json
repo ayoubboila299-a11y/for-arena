@@ -61,5 +61,77 @@
     "enhanced_donor_id": 295,
     "edited_atlas_percent_including_blend": 6.47,
     "sha256": "8a2355a9e516cf6b92057bb873b18fa9131748a4e544cd07f7b2dd9f469c9856"
+  },
+  {
+    "id": 38,
+    "filename": "hfori.txd",
+    "texture": "hfori",
+    "description": "shirt fabric and skin replace shoe and black arm areas",
+    "enhanced_donor_id": 38,
+    "edited_atlas_percent_including_blend": 15.19,
+    "sha256": "d281fd9ffc7a1c8acc495b50c3b74dedec7c861ab57006f10bb505ffde475477"
+  },
+  {
+    "id": 41,
+    "filename": "hfyst.txd",
+    "texture": "HFYST",
+    "description": "hands replace shoe sole in hand region",
+    "enhanced_donor_id": 93,
+    "edited_atlas_percent_including_blend": 14.14,
+    "sha256": "6ca8367f902df44fc9f5fcc2264d750dacdef096ce07f4e7129eb24a999b88fd"
+  },
+  {
+    "id": 78,
+    "filename": "wmotr1.txd",
+    "texture": "tramp1",
+    "description": "shirt fabric replaces face on torso",
+    "enhanced_donor_id": 14,
+    "edited_atlas_percent_including_blend": 4.02,
+    "sha256": "00a3bbdc191fd625cb2c886c33a1ed75a910735f44d221a4ea62a4a879285790"
+  },
+  {
+    "id": 162,
+    "filename": "cwmyhb1.txd",
+    "texture": "CWMYHB1",
+    "description": "skin replaces black hand areas",
+    "enhanced_donor_id": 162,
+    "edited_atlas_percent_including_blend": 4.66,
+    "sha256": "bbe850936d9dc63414414207eee15a6c6c34d82d6500919836f2e5787315c4cf"
+  },
+  {
+    "id": 175,
+    "filename": "sfr3.txd",
+    "texture": "sfr3",
+    "description": "enhanced tattoo and hands replace objects on arms and hands",
+    "enhanced_donor_id": 110,
+    "edited_atlas_percent_including_blend": 21.09,
+    "sha256": "5aceea484edf75ca1545e8db685caa0321b7b6b20a2bd0c702dea84886945e87"
+  },
+  {
+    "id": 196,
+    "filename": "cwfofr.txd",
+    "texture": "CWFOFR",
+    "description": "skin replaces black forearm areas",
+    "enhanced_donor_id": 196,
+    "edited_atlas_percent_including_blend": 3.59,
+    "sha256": "10b4dcb71e4608bb028bee606a5b26ff6ea00059fbe409cab2c63ab1bd7302a0"
+  },
+  {
+    "id": 220,
+    "filename": "sbmocd.txd",
+    "texture": "SBMOCD",
+    "description": "skin replaces trouser fabric on legs",
+    "enhanced_donor_id": 220,
+    "edited_atlas_percent_including_blend": 10.71,
+    "sha256": "542bea114b60da3425dd317a49071807e149aea69790a1979d8098285bdbc78c"
+  },
+  {
+    "id": 282,
+    "filename": "lvpd1.txd",
+    "texture": "lvpd1",
+    "description": "shirt fabric replaces black upper back",
+    "enhanced_donor_id": 288,
+    "edited_atlas_percent_including_blend": 14.03,
+    "sha256": "6685186447804ca5fc2ba172a0df4ffed99712456f9e013125479dbf1a84fc49"
   }
 ]
