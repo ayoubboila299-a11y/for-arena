@@ -1,0 +1,74 @@
+[
+  {
+    "id": 66,
+    "filename": "bmypol1.txd",
+    "texture": "bmypol1",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        0,
+        450,
+        512,
+        590
+      ]
+    ],
+    "replaced_atlas_percent": 6.84,
+    "source_original_txd_sha256": "47409fff859432b74c8a26b6610b29a83b1dfa8b657a3d3f686b2e28b9da5964",
+    "sha256": "5e8208150b6b922fa3b1b03484d07f5a5e24258b59b7bb0111e49e7c56516e76"
+  },
+  {
+    "id": 180,
+    "filename": "bmytatt.txd",
+    "texture": "Tattoo",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        685,
+        0,
+        855,
+        155
+      ]
+    ],
+    "replaced_atlas_percent": 2.51,
+    "source_original_txd_sha256": "b1144b841ab5c162e7daee19730a700b83aff90cc48c5fa0fc4338a2c1972215",
+    "sha256": "644aeb9780fb197c168f739ee6bee2f064491b851dfc1a80e7715c9a1e041439"
+  },
+  {
+    "id": 249,
+    "filename": "bmypimp.txd",
+    "texture": "bmypimp",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        440,
+        750,
+        1024,
+        1024
+      ]
+    ],
+    "replaced_atlas_percent": 15.26,
+    "source_original_txd_sha256": "e49fbf1c64aab4fd9ee26430e55cd5ce27019004bd5c658af950d01c0cd69d77",
+    "sha256": "4cb977b8b4bb97ebc1ed4be574eb4d5c92e527f4eec960a105427dd0f144a73b"
+  }
+]

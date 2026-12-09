@@ -22,7 +22,7 @@ p.add_argument('--dragonff', type=Path, required=True)
 p.add_argument('--originals', type=Path, required=True, help='sa-skins checkout root')
 p.add_argument('--archives', type=Path, default=Path('new_archives'))
 p.add_argument('--out', type=Path, default=Path('uv_review/original-region-repairs'))
-p.add_argument('--part', type=int, choices=[1,2], default=1)
+p.add_argument('--part', type=int, choices=[1,2,3,4], default=1)
 a = p.parse_args()
 sys.path.insert(0, str(a.dragonff))
 from gtaLib import dff, txd
@@ -43,6 +43,17 @@ parts = {1: {
     174: [(545,307,1024,686)],
     241: [(430,685,749,899), (750,685,1024,776)],
     261: [(870,315,1024,414)],
+}, 3: {
+    26: [(368,490,640,660)],
+    52: [(356,0,1024,500)],
+    71: [(640,120,1024,320)],
+    116: [(550,0,1024,686)],
+    232: [(640,420,1024,720)],
+    278: [(512,760,910,975)],
+}, 4: {
+    66: [(0,450,512,590)],
+    180: [(685,0,855,155)],
+    249: [(440,750,1024,1024)],
 }}
 regions = parts[a.part]
 index = {}
