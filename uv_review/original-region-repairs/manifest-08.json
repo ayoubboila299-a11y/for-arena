@@ -1,0 +1,134 @@
+[
+  {
+    "id": 67,
+    "filename": "bmypol2.txd",
+    "texture": "bmypol2",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        0,
+        0,
+        530,
+        240
+      ],
+      [
+        160,
+        225,
+        375,
+        355
+      ]
+    ],
+    "replaced_atlas_percent": 14.49,
+    "source_original_txd_sha256": "0052eca1cdd7a262155553620cf041a9447dc934c9c23e109a3246c7819f43bf",
+    "sha256": "2c2e9ad4a1320a95ebeac68cead5ffc9419644a6f5c99160e40b37b2cfd3aea2"
+  },
+  {
+    "id": 126,
+    "filename": "vmaff3.txd",
+    "texture": "VMAFF3",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        170,
+        130,
+        390,
+        245
+      ]
+    ],
+    "replaced_atlas_percent": 2.41,
+    "source_original_txd_sha256": "290f7181256425f57cac5cda0fed4ed0f87e462670557d0d5644bdbebdce4d35",
+    "sha256": "ed4d9b5dfb44adeb33249dce7c40a578cf5a1524fddc3976033aca55e8a6b24b"
+  },
+  {
+    "id": 175,
+    "filename": "sfr3.txd",
+    "texture": "sfr3",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        830,
+        365,
+        1024,
+        575
+      ],
+      [
+        530,
+        475,
+        810,
+        650
+      ]
+    ],
+    "replaced_atlas_percent": 8.56,
+    "source_original_txd_sha256": "c620e25e9cd136b80541402fad232c176d72e19b87d44f20c9bd3e753b19a182",
+    "sha256": "71433495c41d470f9e2329b17ee01e3cec3a403c1b9c646089a5603aed05ac59"
+  },
+  {
+    "id": 267,
+    "filename": "hern.txd",
+    "texture": "hern",
+    "original_dimensions": [
+      256,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        0,
+        375,
+        380,
+        800
+      ]
+    ],
+    "replaced_atlas_percent": 15.4,
+    "source_original_txd_sha256": "7e670a18e97fec032dd81c9d0907288a194ac73f1b97ce595f84079ecaef60e2",
+    "sha256": "7a568f8e815ea5edfc4df74c8094fa07e833fd03fb12336e6b01ea284f3f6ab5"
+  },
+  {
+    "id": 286,
+    "filename": "fbi.txd",
+    "texture": "fbi",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        160,
+        230,
+        355,
+        385
+      ]
+    ],
+    "replaced_atlas_percent": 2.88,
+    "source_original_txd_sha256": "2675418780cd295469b36f4f089c51e5c30b0efd635760254417baeacc26f1fd",
+    "sha256": "af82c65bc81640f2c4f07104821069fe1a286eb67362c5fa4f811226d45f80c8"
+  }
+]

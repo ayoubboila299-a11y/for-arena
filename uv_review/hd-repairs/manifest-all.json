@@ -1,0 +1,236 @@
+[
+  {
+    "id": 14,
+    "filename": "bmori.txd",
+    "texture": "bmori",
+    "description": "skin replaces white forearm area",
+    "enhanced_donor_id": 14,
+    "edited_atlas_percent_including_blend": 10.98,
+    "sha256": "cd344dbade34503b57fc5c881cbedb3de216f2cbfb595da690cce4bd77847a4f"
+  },
+  {
+    "id": 15,
+    "filename": "bmost.txd",
+    "texture": "bmost",
+    "description": "jeans replaces shoe graphics on lower legs",
+    "enhanced_donor_id": 15,
+    "edited_atlas_percent_including_blend": 5.48,
+    "sha256": "aea589b963b72706140a48a42f474572bb4cfe98bae78676159a6440e89f6a05"
+  },
+  {
+    "id": 93,
+    "filename": "wfyst.txd",
+    "texture": "wfyst",
+    "description": "dark fabric replaces bare upper torso",
+    "enhanced_donor_id": 122,
+    "edited_atlas_percent_including_blend": 12.53,
+    "sha256": "1ee473c905f53328ea3a8e070815fe624d26d5b8d489c637cec0c23acfc3887c"
+  },
+  {
+    "id": 115,
+    "filename": "vla2.txd",
+    "texture": "vla2",
+    "description": "jacket fabric replaces exposed upper back",
+    "enhanced_donor_id": 115,
+    "edited_atlas_percent_including_blend": 4.32,
+    "sha256": "cc170e72dc07c0d1552c1b7d7797da319c3ec8e6df4dfaa900b7bf07caf24fb2"
+  },
+  {
+    "id": 117,
+    "filename": "triada.txd",
+    "texture": "TRIADA",
+    "description": "suit fabric replaces mismapped back detail",
+    "enhanced_donor_id": 117,
+    "edited_atlas_percent_including_blend": 8.11,
+    "sha256": "061d7cbd5346121cabf6e4ed0ab792f529280028e84b7baced71ba0867350560"
+  },
+  {
+    "id": 122,
+    "filename": "dnb2.txd",
+    "texture": "DNB2",
+    "description": "shirt fabric replaces bare front and shoulders",
+    "enhanced_donor_id": 122,
+    "edited_atlas_percent_including_blend": 8.61,
+    "sha256": "f02f2459fbf3fb3406194b43c91958d3b734d1667190676671104778826f4837"
+  },
+  {
+    "id": 295,
+    "filename": "torino.txd",
+    "texture": "torino",
+    "description": "jacket fabric replaces exposed upper arms",
+    "enhanced_donor_id": 295,
+    "edited_atlas_percent_including_blend": 6.47,
+    "sha256": "8a2355a9e516cf6b92057bb873b18fa9131748a4e544cd07f7b2dd9f469c9856"
+  },
+  {
+    "id": 38,
+    "filename": "hfori.txd",
+    "texture": "hfori",
+    "description": "shirt fabric and skin replace shoe and black arm areas",
+    "enhanced_donor_id": 38,
+    "edited_atlas_percent_including_blend": 15.19,
+    "sha256": "d281fd9ffc7a1c8acc495b50c3b74dedec7c861ab57006f10bb505ffde475477"
+  },
+  {
+    "id": 41,
+    "filename": "hfyst.txd",
+    "texture": "HFYST",
+    "description": "hands replace shoe sole in hand region",
+    "enhanced_donor_id": 93,
+    "edited_atlas_percent_including_blend": 14.14,
+    "sha256": "6ca8367f902df44fc9f5fcc2264d750dacdef096ce07f4e7129eb24a999b88fd"
+  },
+  {
+    "id": 78,
+    "filename": "wmotr1.txd",
+    "texture": "tramp1",
+    "description": "shirt fabric replaces face on torso",
+    "enhanced_donor_id": 14,
+    "edited_atlas_percent_including_blend": 4.02,
+    "sha256": "00a3bbdc191fd625cb2c886c33a1ed75a910735f44d221a4ea62a4a879285790"
+  },
+  {
+    "id": 162,
+    "filename": "cwmyhb1.txd",
+    "texture": "CWMYHB1",
+    "description": "skin replaces black hand areas",
+    "enhanced_donor_id": 162,
+    "edited_atlas_percent_including_blend": 4.66,
+    "sha256": "bbe850936d9dc63414414207eee15a6c6c34d82d6500919836f2e5787315c4cf"
+  },
+  {
+    "id": 175,
+    "filename": "sfr3.txd",
+    "texture": "sfr3",
+    "description": "enhanced tattoo and hands replace objects on arms and hands",
+    "enhanced_donor_id": 110,
+    "edited_atlas_percent_including_blend": 21.09,
+    "sha256": "5aceea484edf75ca1545e8db685caa0321b7b6b20a2bd0c702dea84886945e87"
+  },
+  {
+    "id": 196,
+    "filename": "cwfofr.txd",
+    "texture": "CWFOFR",
+    "description": "skin replaces black forearm areas",
+    "enhanced_donor_id": 196,
+    "edited_atlas_percent_including_blend": 3.59,
+    "sha256": "10b4dcb71e4608bb028bee606a5b26ff6ea00059fbe409cab2c63ab1bd7302a0"
+  },
+  {
+    "id": 220,
+    "filename": "sbmocd.txd",
+    "texture": "SBMOCD",
+    "description": "skin replaces trouser fabric on legs",
+    "enhanced_donor_id": 220,
+    "edited_atlas_percent_including_blend": 10.71,
+    "sha256": "542bea114b60da3425dd317a49071807e149aea69790a1979d8098285bdbc78c"
+  },
+  {
+    "id": 282,
+    "filename": "lvpd1.txd",
+    "texture": "lvpd1",
+    "description": "shirt fabric replaces black upper back",
+    "enhanced_donor_id": 288,
+    "edited_atlas_percent_including_blend": 14.03,
+    "sha256": "6685186447804ca5fc2ba172a0df4ffed99712456f9e013125479dbf1a84fc49"
+  },
+  {
+    "id": 35,
+    "filename": "hmogar.txd",
+    "texture": "hmogar",
+    "description": "rebuild face, legs and hands with matching atlas layout",
+    "enhanced_donor_id": 36,
+    "edited_atlas_percent_including_blend": 33.29,
+    "sha256": "14b582ead2e9566448d8892b3b97705cdb74d580ff1daf87205b06e3fbd8ae78"
+  },
+  {
+    "id": 47,
+    "filename": "hmycr.txd",
+    "texture": "HMYCR",
+    "description": "replace objects in hand region",
+    "enhanced_donor_id": 110,
+    "edited_atlas_percent_including_blend": 16.52,
+    "sha256": "6920b47be7448b792a7d09307df3c890041770439aad1fa842cdfe3d71c4ffcc"
+  },
+  {
+    "id": 114,
+    "filename": "vla1.txd",
+    "texture": "vla1",
+    "description": "replace shoe and extra hand details with bandana and skin",
+    "enhanced_donor_id": 110,
+    "edited_atlas_percent_including_blend": 31.37,
+    "sha256": "5f77f2dc5260f410cf7881cafc8f75272bae26924666adcbb5e30544cc16ef0e",
+    "additional_enhanced_donor_ids": [
+      175
+    ]
+  },
+  {
+    "id": 147,
+    "filename": "wmybu.txd",
+    "texture": "wmybu",
+    "description": "replace eye in ear island with ear",
+    "enhanced_donor_id": 147,
+    "edited_atlas_percent_including_blend": 1.36,
+    "sha256": "3f654cafabad88447771d719e30f13be3ffc6bd11ab4b3dcaf6a7aa87a63edee"
+  },
+  {
+    "id": 154,
+    "filename": "wmybe.txd",
+    "texture": "WMYBE",
+    "description": "rebuild hands, feet and shoulder skin",
+    "enhanced_donor_id": 154,
+    "edited_atlas_percent_including_blend": 36.01,
+    "sha256": "578fc18c0611f9a9d6cc29ac8c66dd1e78859ecf0e040bf6470687ea764cd30f",
+    "generated_input": "regenerated-154.png",
+    "generated_input_sha256": "2629c467d4b917fb56f36279c28c66f76a9b0d213d83c5676eef04147b8db77d"
+  },
+  {
+    "id": 174,
+    "filename": "sfr2.txd",
+    "texture": "SFR2",
+    "description": "replace objects in hand region",
+    "enhanced_donor_id": 110,
+    "edited_atlas_percent_including_blend": 17.95,
+    "sha256": "a80f1587fe265ad5cabfb817286918b784a34359336a7ca35c4e179fbf7ddd64"
+  },
+  {
+    "id": 198,
+    "filename": "cwfyfr1.txd",
+    "texture": "CWFYFR1",
+    "description": "rebuild face, arms, hands and hat",
+    "enhanced_donor_id": 93,
+    "edited_atlas_percent_including_blend": 40.76,
+    "sha256": "a66c0678074b23502585080f3b1adab0626e9e97d841bf7baf239e3d3cc6f340",
+    "generated_input": "regenerated-198.png",
+    "generated_input_sha256": "d8c552b6fe1f3cebe1fd839b20f567657bf83b05109b7fe71597688466b35ec2"
+  },
+  {
+    "id": 241,
+    "filename": "smyst.txd",
+    "texture": "SMYST",
+    "description": "replace symbols on head with curly hair",
+    "enhanced_donor_id": 241,
+    "edited_atlas_percent_including_blend": 9.63,
+    "sha256": "e9059afe3da70be5cdad3748e356b47146b57c0cd7aa34351662972f084f41c7"
+  },
+  {
+    "id": 261,
+    "filename": "wmycd1.txd",
+    "texture": "WMYCD1",
+    "description": "replace misplaced chin detail in ear island",
+    "enhanced_donor_id": 261,
+    "edited_atlas_percent_including_blend": 1.65,
+    "sha256": "9a60e5017a0595d978c1e417dc7bc1bae9fecd860ef2f52d65289e61d24f5552"
+  },
+  {
+    "id": 278,
+    "filename": "lvfd1.txd",
+    "texture": "LVFD1",
+    "description": "regenerate turnout fabric and remove flag from hat patch",
+    "enhanced_donor_id": 278,
+    "edited_atlas_percent_including_blend": 75.08,
+    "sha256": "66238e7d3f32da6cb16ab295587789994b726dc14122735b3ed4b88b0502be64",
+    "generated_input": "regenerated-278.png",
+    "generated_input_sha256": "e384ff09c3d857178574f546f9e428c8a7421c86c8c65ef231ce7238a741c6e6"
+  }
+]
