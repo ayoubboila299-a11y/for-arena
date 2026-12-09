@@ -11,7 +11,7 @@ p.add_argument('--skins', type=Path, required=True, help='PF_Skins root')
 p.add_argument('--originals', type=Path, required=True, help='sa-skins root')
 p.add_argument('--archives', type=Path, default=Path('new_archives'))
 p.add_argument('--out', type=Path, default=Path('uv_review/hd-repairs'))
-p.add_argument('--parts', type=int, nargs='+', choices=[1,2,3,4], default=[1,2,3,4])
+p.add_argument('--parts', type=int, nargs='+', choices=[1,2,3,4,5,6], default=[1,2,3,4,5,6])
 a = p.parse_args()
 sys.path.insert(0, str(a.dragonff))
 from gtaLib import dff, txd
@@ -19,6 +19,16 @@ from gtaLib import dff, txd
 spec = importlib.util.spec_from_file_location('renderer', Path(__file__).with_name('smart_uv.py'))
 s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
 entries = {
+ 35: ('hmogar','hmogar','rebuild face, legs and hands with matching atlas layout',36),
+ 47: ('hmycr','HMYCR','replace objects in hand region',110),
+ 114: ('vla1','vla1','replace shoe and extra hand details with bandana and skin',110),
+ 147: ('wmybu','wmybu','replace eye in ear island with ear',147),
+ 154: ('wmybe','WMYBE','rebuild hands, feet and shoulder skin',154),
+ 174: ('sfr2','SFR2','replace objects in hand region',110),
+ 198: ('cwfyfr1','CWFYFR1','rebuild face, arms, hands and hat',93),
+ 241: ('smyst','SMYST','replace symbols on head with curly hair',241),
+ 261: ('wmycd1','WMYCD1','replace misplaced chin detail in ear island',261),
+ 278: ('lvfd1','LVFD1','regenerate turnout fabric and remove flag from hat patch',278),
  14: ('bmori','bmori','skin replaces white forearm area',14),
  15: ('bmost','bmost','jeans replaces shoe graphics on lower legs',15),
  93: ('wfyst','wfyst','dark fabric replaces bare upper torso',122),
@@ -39,6 +49,8 @@ entries = {
 def make(ident):
     e=Image.open(a.skins/'Authentic_Peds_Remaster'/f'SkinID{ident}.png').convert('RGBA')
     assert e.size == (1024,1024) and e.getchannel('A').getextrema() == (255,255)
+    if ident in (35,47,114,147,154,174,198,241,261,278):
+        return make_third(ident,e)
     if ident in (38,41,78,162,175,196,220,282):
         return make_next(ident,e)
     mask=Image.new('L',e.size); d=ImageDraw.Draw(mask)
@@ -95,13 +107,66 @@ def make_next(ident,e):
     if not np.array_equal(np.asarray(fixed)[np.asarray(blend)==0],np.asarray(e)[np.asarray(blend)==0]): raise ValueError('pixels changed outside edited area')
     return e,fixed,float((np.asarray(blend)>0).mean()*100)
 
+def make_third(ident,e):
+    # Explicit hand-designed transfers; model-generated inputs are saved in the repo.
+    fixed=e.copy(); changed=np.zeros((1024,1024),dtype=bool)
+    def enhanced(i):
+        return Image.open(a.skins/'Authentic_Peds_Remaster'/f'SkinID{i}.png').convert('RGBA')
+    def apply(source,rects):
+        nonlocal fixed,changed
+        mask=Image.new('L',e.size);draw=ImageDraw.Draw(mask)
+        for rect in rects: draw.rectangle(rect,fill=255)
+        blend=mask.filter(ImageFilter.GaussianBlur(2));changed |= np.asarray(blend)>0
+        fixed=Image.composite(source,fixed,blend)
+    def patch(box,donor,rects):
+        layer=fixed.copy();layer.paste(donor,box[:2]);apply(layer,rects)
+    if ident==35:
+        other=enhanced(36)
+        apply(other,[(0,770,1023,1023),(455,590,910,770)])
+    elif ident==47:
+        apply(enhanced(110),[(545,338,1023,685)])
+    elif ident==114:
+        apply(enhanced(175),[(553,0,1023,231)])
+        apply(enhanced(110),[(553,232,1023,685)])
+    elif ident==147:
+        box=(455,638,592,725);donor=e.crop((636,819,740,900)).resize((137,87),Image.Resampling.LANCZOS)
+        patch(box,donor,[(455,638,591,724)])
+    elif ident==154:
+        gen=Image.open(a.out/'generated-inputs'/'regenerated-154.png').convert('RGBA')
+        if gen.size != e.size: raise ValueError('generated size mismatch')
+        apply(gen,[(666,338,1023,563),(410,180,1023,338),(0,0,360,145),(730,560,1023,1023)])
+    elif ident==174:
+        apply(enhanced(110),[(545,307,1023,685)])
+    elif ident==198:
+        gen=Image.open(a.out/'generated-inputs'/'regenerated-198.png').convert('RGBA')
+        if gen.size != e.size: raise ValueError('generated size mismatch')
+        apply(gen,[(0,680,639,1023)])
+        source=enhanced(93);donor=source.crop((0,492,408,1024)).resize((384,344),Image.Resampling.LANCZOS)
+        skin=source.crop((650,260,1000,450)).resize((384,344),Image.Resampling.LANCZOS)
+        arr=np.array(donor);dark=arr[:,:,:3].max(axis=2)<55;arr[dark]=np.array(skin)[dark]
+        patch((640,680,1024,1024),Image.fromarray(arr),[(640,680,1023,1023)])
+        donor=e.crop((50,505,185,610)).resize((384,175),Image.Resampling.LANCZOS)
+        patch((640,480,1024,655),donor,[(640,485,1023,654)])
+    elif ident==241:
+        donor=e.crop((0,0,170,90)).resize((594,215),Image.Resampling.LANCZOS)
+        patch((430,685,1024,900),donor,[(430,685,748,898),(750,685,1023,775)])
+    elif ident==261:
+        donor=e.crop((580,790,700,875)).resize((154,99),Image.Resampling.LANCZOS)
+        patch((870,315,1024,414),donor,[(870,315,1023,413)])
+    elif ident==278:
+        gen=Image.open(a.out/'generated-inputs'/'regenerated-278.png').convert('RGBA')
+        if gen.size != e.size: raise ValueError('generated size mismatch')
+        apply(gen,[(0,385,1023,1023),(0,0,247,252),(512,264,1023,384)])
+    if not np.array_equal(np.asarray(fixed)[~changed],np.asarray(e)[~changed]): raise ValueError('pixels changed outside blended masks')
+    return e,fixed,float(changed.mean()*100)
+
 a.out.mkdir(parents=True,exist_ok=True)
 index={}
 for path in sorted(a.archives.glob('GTA-SA-Peds-OriginalNames-*.zip')):
     with zipfile.ZipFile(path) as z:
         for r in json.loads(z.read('manifest.json')): index[r['id']]=(path,r)
 allrows=[]
-for part,ids in [(1,[14,15,93,115]),(2,[117,122,295]),(3,[38,41,78,162]),(4,[175,196,220,282])]:
+for part,ids in [(1,[14,15,93,115]),(2,[117,122,295]),(3,[38,41,78,162]),(4,[175,196,220,282]),(5,[35,47,114,147,154]),(6,[174,198,241,261,278])]:
     if part not in a.parts: continue
     path=a.out/f'HD-repairs-experimental-{part:02}.zip'
     rows=[]
@@ -131,7 +196,13 @@ for part,ids in [(1,[14,15,93,115]),(2,[117,122,295]),(3,[38,41,78,162]),(4,[175
             if missing: raise ValueError(f'missing preview textures: {missing}')
             (a.out/f'preview-{ident}.jpg').write_bytes((preview/'model-preview.jpg').read_bytes())
             z.writestr('txd/'+meta['filename'],result)
-            rows.append({'id':ident,'filename':meta['filename'],'texture':target,'description':description,'enhanced_donor_id':donor_id,'edited_atlas_percent_including_blend':round(area,2),'sha256':hashlib.sha256(result).hexdigest()})
+            row={'id':ident,'filename':meta['filename'],'texture':target,'description':description,'enhanced_donor_id':donor_id,'edited_atlas_percent_including_blend':round(area,2),'sha256':hashlib.sha256(result).hexdigest()}
+            if ident==114: row['additional_enhanced_donor_ids']=[175]
+            if ident in (154,198,278):
+                gp=a.out/'generated-inputs'/f'regenerated-{ident}.png'
+                row['generated_input']=gp.name
+                row['generated_input_sha256']=hashlib.sha256(gp.read_bytes()).hexdigest()
+            rows.append(row)
         z.writestr('manifest.json',json.dumps(rows,indent=2)+'\n')
         z.writestr('README.txt','EXPERIMENTAL partial HD repairs only; no in-game testing. Back up gta3.img. Install base first, then these TXDs last. Original gta3.img filenames, not numeric IDs. Details and previews: uv_review/hd-repairs/README.md.\n')
     with zipfile.ZipFile(path) as z:
@@ -141,7 +212,7 @@ for part,ids in [(1,[14,15,93,115]),(2,[117,122,295]),(3,[38,41,78,162]),(4,[175
     allrows.extend(rows)
 # Rebuild the combined manifest from all parts present, including untouched parts.
 combined=[]
-for part in range(1,5):
+for part in range(1,7):
     path=a.out/f'HD-repairs-experimental-{part:02}.zip'
     if path.exists():
         with zipfile.ZipFile(path) as z: combined.extend(json.loads(z.read('manifest.json')))
