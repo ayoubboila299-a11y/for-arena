@@ -1,0 +1,1199 @@
+[
+  {
+    "id": 11,
+    "filename": "vbfycrp.txd",
+    "texture": "VBFYCRP",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "d2df06ce9f4009f8854b747ff9402e5c33c39fcd1376414c47b6efd2de749dc7",
+    "base_archive": 1,
+    "mapped_triangles": 1133,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 13,
+    "filename": "bfyst.txd",
+    "texture": "BFYST",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "1a08c452aeb40f7faaf45aa389afa7463786b3ce89214e46d1415c7691507de3",
+    "base_archive": 1,
+    "mapped_triangles": 1261,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 14,
+    "filename": "bmori.txd",
+    "texture": "bmori",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "88b348aa630ae23c5572e6881de346ce82ccb719cd337d60b9f9312afcf83a4b",
+    "base_archive": 1,
+    "mapped_triangles": 1048,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 15,
+    "filename": "bmost.txd",
+    "texture": "bmost",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "84967564ddf87cb8ca2f69ff312d99890b2108e2aff8f32acfa9a41ff4810c07",
+    "base_archive": 1,
+    "mapped_triangles": 1072,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 23,
+    "filename": "wmybmx.txd",
+    "texture": "wmybmx",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b48f3f79082bf7aa77f20baf627c4d656d187f606452686897214ee4346c077f",
+    "base_archive": 1,
+    "mapped_triangles": 1199,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 24,
+    "filename": "wbdyg1.txd",
+    "texture": "wbdyg1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "9a10189eb91e33c3e9a206b8ca5b611340ae9e68f45a50141babf85712bb4439",
+    "base_archive": 1,
+    "mapped_triangles": 1852,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 26,
+    "filename": "wmybp.txd",
+    "texture": "WMYBP",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "a2ef34966457047601364dae751a7aa25ddf0db665a112bfb1c2b917802fe7c0",
+    "base_archive": 1,
+    "mapped_triangles": 1218,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 28,
+    "filename": "bmydrug.txd",
+    "texture": "BMYDRUG",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "50cff13c3ed8e41c1bd3aacf81a1fb08d4ae990b4e3e97256dcc5963ebee302a",
+    "base_archive": 1,
+    "mapped_triangles": 1119,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 32,
+    "filename": "dwmolc1.txd",
+    "texture": "DWMOLC1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "c9774a5d4b1acd6fe702cfaa9a0dccbd2b348bcc3ea4a61200a19ddbc3def4c9",
+    "base_archive": 1,
+    "mapped_triangles": 944,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 35,
+    "filename": "hmogar.txd",
+    "texture": "hmogar",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "354be52d5680eecd3233606dbb1c83c194278d5d16118dc658ac5f23539dfb8f",
+    "base_archive": 1,
+    "mapped_triangles": 1036,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 36,
+    "filename": "wmygol1.txd",
+    "texture": "wmygol1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "3d438d0afcb0975ab796eb353938371f8801a5954588fa787683040958a7406d",
+    "base_archive": 1,
+    "mapped_triangles": 1004,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 38,
+    "filename": "hfori.txd",
+    "texture": "hfori",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "17257fe3ecc7ce44314ac4a8cacbe6e3c26aa9035a8e4372995c846621dc510d",
+    "base_archive": 1,
+    "mapped_triangles": 1050,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 41,
+    "filename": "hfyst.txd",
+    "texture": "HFYST",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "6234749fa197f1c2e50064301007bcd5491741a2a64a582ffd58c35cddfdc40e",
+    "base_archive": 2,
+    "mapped_triangles": 1172,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 47,
+    "filename": "hmycr.txd",
+    "texture": "HMYCR",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "aaddac22ec44c81d6190ea12f51293bb54209cff1470fa7429ecf3b133c2a79d",
+    "base_archive": 2,
+    "mapped_triangles": 1124,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 52,
+    "filename": "wmymoun.txd",
+    "texture": "mount2",
+    "original_texture_size": [
+      128,
+      128
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "f5fd8108787c428d0ab873be6429faef46b395027d6b04123ecb4b824762b941",
+    "base_archive": 2,
+    "mapped_triangles": 1113,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 62,
+    "filename": "wmopj.txd",
+    "texture": "wmopj",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "dd99f342b960832e279c16310c942860af9c88860006c3019ba118f42d252a68",
+    "base_archive": 2,
+    "mapped_triangles": 920,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 66,
+    "filename": "bmypol1.txd",
+    "texture": "bmypol1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "be95ef55059cfbaf78c0f7d8170c420cef75a5751a4b376d9bb30519b51d23a0",
+    "base_archive": 2,
+    "mapped_triangles": 1960,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 67,
+    "filename": "bmypol2.txd",
+    "texture": "bmypol2",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "80739c84537fc1647429e1798e0db58db7bcab0e445c45677b9ce39156360054",
+    "base_archive": 2,
+    "mapped_triangles": 1980,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 71,
+    "filename": "wmysgrd.txd",
+    "texture": "WMYSGRD",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "c09a31b00e217b434a32e28e3b455581b7c4984d5d58c5c2cbb0a649b0150067",
+    "base_archive": 2,
+    "mapped_triangles": 1038,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 78,
+    "filename": "wmotr1.txd",
+    "texture": "tramp1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "a4eb821f2cf11a83da4874f70dfaf27b77156e11c38fe9249a7309744348223c",
+    "base_archive": 2,
+    "mapped_triangles": 943,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 93,
+    "filename": "wfyst.txd",
+    "texture": "WFYST",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "67cb4523aa7ebb69a857baf29145527fe8d5c4532e5e70c9dda35f8d8e64b0e1",
+    "base_archive": 3,
+    "mapped_triangles": 1079,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 105,
+    "filename": "fam1.txd",
+    "texture": "FAM1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.2747,
+    "restored_atlas_percent": 100.0,
+    "sha256": "a565c5db2c2d444ad6027368a68f7d32c75adbaa3cf03d6a337976a3e8f85191",
+    "base_archive": 3,
+    "mapped_triangles": 1113,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 110,
+    "filename": "lsv3.txd",
+    "texture": "lsv3",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "234bf90ce2b46734e9d9e7cbf9df4720fa23101fd569b36168cddde0daa97594",
+    "base_archive": 3,
+    "mapped_triangles": 1299,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 111,
+    "filename": "maffa.txd",
+    "texture": "maffa",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "f9d422b0595ba4a1ad9b845be4c290def7044a6d836801fb3d99c55c3c13e0d0",
+    "base_archive": 3,
+    "mapped_triangles": 1060,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 113,
+    "filename": "mafboss.txd",
+    "texture": "MAF_Boss",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "a9fc56d07fc3a80ba94a779a762cb4f08510ace7856261714a6521d24ee45b0c",
+    "base_archive": 3,
+    "mapped_triangles": 935,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 114,
+    "filename": "vla1.txd",
+    "texture": "vla1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "ba46446742daf114639d05e2b456ff8f0ba9b9489ba63ed7f1d686f1cd3b2cb0",
+    "base_archive": 3,
+    "mapped_triangles": 1238,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 115,
+    "filename": "vla2.txd",
+    "texture": "vla2",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "e96d6dd5466e11fbc081c82dc385766d9d5bfd2e22505bdff3e188f13f765920",
+    "base_archive": 4,
+    "mapped_triangles": 1237,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 116,
+    "filename": "vla3.txd",
+    "texture": "vla3",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "0b858e915be33dc84151744c8353803996d54f3c368a2f64bb2e7d05ee1bd9ba",
+    "base_archive": 4,
+    "mapped_triangles": 1280,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 117,
+    "filename": "triada.txd",
+    "texture": "TRIADA",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "9d0d15fe90c7c66b8b2818856d2f524c0e68131df25e5c18d1c4267b5fdbf3e3",
+    "base_archive": 4,
+    "mapped_triangles": 1140,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 122,
+    "filename": "dnb2.txd",
+    "texture": "DNB2",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b7d10066d4345a5093ec2c37d095ac29ddfe62889af957eabf1a1c42b68fc25a",
+    "base_archive": 4,
+    "mapped_triangles": 1134,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 126,
+    "filename": "vmaff3.txd",
+    "texture": "VMAFF3",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "51664a7c0ca873a56bea2ecc26dc9fdc4ac9bd5fffb46f92d2694a2bdf126404",
+    "base_archive": 4,
+    "mapped_triangles": 1283,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 141,
+    "filename": "sofybu.txd",
+    "texture": "sofybu",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "f86222930d522349e2337a42b797481dc9fb0b322cfe77006885cd8a7983cfa7",
+    "base_archive": 4,
+    "mapped_triangles": 1166,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 147,
+    "filename": "wmybu.txd",
+    "texture": "wmybu",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "46a29ba9abce2f5a15223c63d27306e3d700227ee89c601b996c9a09f118a72c",
+    "base_archive": 4,
+    "mapped_triangles": 844,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 154,
+    "filename": "wmybe.txd",
+    "texture": "WMYBE",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "8c939f2366d87b91a9bd11d4fb3bd43d81594413cefdbb45426463808064e137",
+    "base_archive": 5,
+    "mapped_triangles": 1090,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 162,
+    "filename": "cwmyhb1.txd",
+    "texture": "CWMYHB1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "5be40d1207cf5bb8f816e652cc5e362d70fcd8a413af691546e31d79b9ddbd75",
+    "base_archive": 5,
+    "mapped_triangles": 974,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 174,
+    "filename": "sfr2.txd",
+    "texture": "SFR2",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "42429d2a12ca6c91ccdb3a760e2805b299be6215d2d2f6beb94167e0d8f9c9cf",
+    "base_archive": 5,
+    "mapped_triangles": 1275,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 175,
+    "filename": "sfr3.txd",
+    "texture": "sfr3",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "1a382a8899d5ee1225e8a12a62c9a7a21169f102c33a331e7ed877ed38189fa4",
+    "base_archive": 5,
+    "mapped_triangles": 1290,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 180,
+    "filename": "bmytatt.txd",
+    "texture": "Tattoo",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b538f454ea6bd3e51781f602134ea4f504170487651d497fb3457887e94fa58b",
+    "base_archive": 5,
+    "mapped_triangles": 1074,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 183,
+    "filename": "vbmycr.txd",
+    "texture": "VBMYCR",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b68fb37d78a88f0c9da35e6938c6410d53154d781d5082e322101c39b5c8d82e",
+    "base_archive": 5,
+    "mapped_triangles": 916,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 185,
+    "filename": "sbmyri.txd",
+    "texture": "SBMYRI",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "eb12a23e16731fadf31491813d036ab58370511c26d5de08322dc0a5f61d90fd",
+    "base_archive": 5,
+    "mapped_triangles": 1268,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 186,
+    "filename": "somyri.txd",
+    "texture": "sOMYRI",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "a99966abf61558e6afd8c1d3632527fba885da6d2a0e188c9d5e7d90d91dffc6",
+    "base_archive": 5,
+    "mapped_triangles": 1202,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 187,
+    "filename": "somybu.txd",
+    "texture": "somybu",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "fb91652efc1e5a92d00c2beac1605c0b18b1c3e0e5ee89b83dfbc082e389d0e0",
+    "base_archive": 6,
+    "mapped_triangles": 872,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 196,
+    "filename": "cwfofr.txd",
+    "texture": "CWFOFR",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "64c1739a4405987e44e3973a07373b1e40660f6c1c0f48afa294010ef5a0396a",
+    "base_archive": 6,
+    "mapped_triangles": 912,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 198,
+    "filename": "cwfyfr1.txd",
+    "texture": "CWFYFR1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "37c07d7b375c4a2d5124094e1f97b79632ad9ba18d35a9d07bc8246128aba084",
+    "base_archive": 6,
+    "mapped_triangles": 1017,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 220,
+    "filename": "sbmocd.txd",
+    "texture": "SBMOCD",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "e7084de3d62e86229de53f5137ec61c8c4e9339f451ec5a13dd89b0d2a98c65a",
+    "base_archive": 6,
+    "mapped_triangles": 946,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 232,
+    "filename": "swfost.txd",
+    "texture": "swfost",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "d7352d15103434a7956a2ced32cc8b591af57e610a9b8785013f6c69316119fe",
+    "base_archive": 7,
+    "mapped_triangles": 1054,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 241,
+    "filename": "smyst.txd",
+    "texture": "SMYST",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "9aad2bcde0b9845bd4bc103e88f469045abaa4e522965337a93fe48d38d6e7d2",
+    "base_archive": 7,
+    "mapped_triangles": 968,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 249,
+    "filename": "bmypimp.txd",
+    "texture": "bmypimp",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "01c90b1cdb71a8f825db043364d3a780be3d24c3e6ec7a97fa0608052c67daa3",
+    "base_archive": 7,
+    "mapped_triangles": 1054,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 257,
+    "filename": "swfystr.txd",
+    "texture": "SWFYSTR",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "dfd6064e5bf0e0e838fddaee1470121dd7c9e3e67d448140d0fb541fb6c1a8a0",
+    "base_archive": 7,
+    "mapped_triangles": 1985,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 261,
+    "filename": "wmycd1.txd",
+    "texture": "WMYCD1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "5b89ed1ff01229a9e6798993c2a0ee684784d8fe4ac20d2f90516a0e2528afdb",
+    "base_archive": 8,
+    "mapped_triangles": 954,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 265,
+    "filename": "tenpen.txd",
+    "texture": "tenpen",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "0e12e7711ba5efa756c2686e8527a817eefac00ae151e1712c37d202ab2fe9f2",
+    "base_archive": 8,
+    "mapped_triangles": 1508,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 266,
+    "filename": "pulaski.txd",
+    "texture": "pulaski",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "8b2c177c6078ca2718ffd99874c7586ff1171a54900dcc347c9bdae52d75f614",
+    "base_archive": 8,
+    "mapped_triangles": 1260,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 267,
+    "filename": "hern.txd",
+    "texture": "hern",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "bbde627bfff2bfa79fd5d7a3f2295b5754879bb63ed728faf17516d5ed3c3a48",
+    "base_archive": 8,
+    "mapped_triangles": 1472,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 278,
+    "filename": "lvfd1.txd",
+    "texture": "LVFD1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "3beafdb6e52efa934b8d184f3b74614c23508dd8668f14a0e9de81cdff8a9977",
+    "base_archive": 8,
+    "mapped_triangles": 1049,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 281,
+    "filename": "sfpd1.txd",
+    "texture": "sfpd1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "1116342122f465018799fcbc53defd50aa6ffab611718e3ee80b8cc80f50a8b3",
+    "base_archive": 8,
+    "mapped_triangles": 1066,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 282,
+    "filename": "lvpd1.txd",
+    "texture": "lvpd1",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "c48405616eb2cbb2f78296d558f860b5ba1e81dfbdd7449e8d87e575a3584e2b",
+    "base_archive": 8,
+    "mapped_triangles": 1046,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 283,
+    "filename": "csher.txd",
+    "texture": "csher",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.1936,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b6949077b597e6e9fc0a4270c359c7f5436cf3bb40b7ecccc3576d25ed90fa4f",
+    "base_archive": 8,
+    "mapped_triangles": 1218,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 286,
+    "filename": "fbi.txd",
+    "texture": "fbi",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "bac545f8fb563ad8b7b77d938ed8ad8b73af865772ce2fc62b0e8f2d87e824e4",
+    "base_archive": 8,
+    "mapped_triangles": 978,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 288,
+    "filename": "dsher.txd",
+    "texture": "DSHER",
+    "original_texture_size": [
+      128,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "d91abcf4feaf9e54a9482f8efcd56068af2ea6a115bab9ec91f96cbcb5a5c528",
+    "base_archive": 8,
+    "mapped_triangles": 1218,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 291,
+    "filename": "paul.txd",
+    "texture": "paul",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "4e2550512c3f13d946ca8b000b4b8eacf309cd227d8412e8b7a2c7f1edf4aa18",
+    "base_archive": 8,
+    "mapped_triangles": 1196,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 292,
+    "filename": "cesar.txd",
+    "texture": "Cesar",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "b060f4884e910978e3caea447ff26a8f353602fddce6952f6c159f6603079825",
+    "base_archive": 8,
+    "mapped_triangles": 1497,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 294,
+    "filename": "wuzimu.txd",
+    "texture": "wuzimu",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "e16fcb82864ae8f309d3923146a967e3780f58fc0031e081d6211d9c1acd232b",
+    "base_archive": 8,
+    "mapped_triangles": 1218,
+    "preview_missing_textures": []
+  },
+  {
+    "id": 295,
+    "filename": "torino.txd",
+    "texture": "torino",
+    "original_texture_size": [
+      256,
+      256
+    ],
+    "fallback_size": [
+      1024,
+      1024
+    ],
+    "original_png_mean_rgb_error": 0.0,
+    "restored_atlas_percent": 100.0,
+    "sha256": "aafcca51f9a10a5e06294c8055b9a3ffd922600841535dbe26468dbf737bf3cb",
+    "base_archive": 9,
+    "mapped_triangles": 1488,
+    "preview_missing_textures": []
+  }
+]
