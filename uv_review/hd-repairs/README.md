@@ -1,5 +1,7 @@
 # Experimental repairs to enhanced textures — partial batch
 
+> **Correction:** The user rejected the approach used in the latest batch. Do not use `HD-repairs-experimental-05.zip` or `06.zip` as fixes. Nine overlapping IDs have new, partial same-skin original-region proposals in [`../original-region-repairs/`](../original-region-repairs/README.md); ID 278 is still unresolved. The older descriptions below are historical and do not indicate acceptance.
+
 These are **25 experimental proposals**, not a completed fix for all reported IDs, and not the requested remaster of all 25 previous overrides. They have not been tested in GTA SA or MTA. The comparisons are simplified front/back model renders, not in-game screenshots; seams, other angles, animations, lighting and actual loading can expose problems not shown here. In particular, ID 15 still has dark lines on the arms in the preview, and ID 93's feet differ from the original. Do not treat these as verified full fixes.
 
 | ID | TXD | Visible issue targeted in preview | Enhanced source of patch |
