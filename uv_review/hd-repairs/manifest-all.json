@@ -1,0 +1,65 @@
+[
+  {
+    "id": 14,
+    "filename": "bmori.txd",
+    "texture": "bmori",
+    "description": "skin replaces white forearm area",
+    "enhanced_donor_id": 14,
+    "edited_atlas_percent_including_blend": 10.98,
+    "sha256": "cd344dbade34503b57fc5c881cbedb3de216f2cbfb595da690cce4bd77847a4f"
+  },
+  {
+    "id": 15,
+    "filename": "bmost.txd",
+    "texture": "bmost",
+    "description": "jeans replaces shoe graphics on lower legs",
+    "enhanced_donor_id": 15,
+    "edited_atlas_percent_including_blend": 5.48,
+    "sha256": "aea589b963b72706140a48a42f474572bb4cfe98bae78676159a6440e89f6a05"
+  },
+  {
+    "id": 93,
+    "filename": "wfyst.txd",
+    "texture": "wfyst",
+    "description": "dark fabric replaces bare upper torso",
+    "enhanced_donor_id": 122,
+    "edited_atlas_percent_including_blend": 12.53,
+    "sha256": "1ee473c905f53328ea3a8e070815fe624d26d5b8d489c637cec0c23acfc3887c"
+  },
+  {
+    "id": 115,
+    "filename": "vla2.txd",
+    "texture": "vla2",
+    "description": "jacket fabric replaces exposed upper back",
+    "enhanced_donor_id": 115,
+    "edited_atlas_percent_including_blend": 4.32,
+    "sha256": "cc170e72dc07c0d1552c1b7d7797da319c3ec8e6df4dfaa900b7bf07caf24fb2"
+  },
+  {
+    "id": 117,
+    "filename": "triada.txd",
+    "texture": "TRIADA",
+    "description": "suit fabric replaces mismapped back detail",
+    "enhanced_donor_id": 117,
+    "edited_atlas_percent_including_blend": 8.11,
+    "sha256": "061d7cbd5346121cabf6e4ed0ab792f529280028e84b7baced71ba0867350560"
+  },
+  {
+    "id": 122,
+    "filename": "dnb2.txd",
+    "texture": "DNB2",
+    "description": "shirt fabric replaces bare front and shoulders",
+    "enhanced_donor_id": 122,
+    "edited_atlas_percent_including_blend": 8.61,
+    "sha256": "f02f2459fbf3fb3406194b43c91958d3b734d1667190676671104778826f4837"
+  },
+  {
+    "id": 295,
+    "filename": "torino.txd",
+    "texture": "torino",
+    "description": "jacket fabric replaces exposed upper arms",
+    "enhanced_donor_id": 295,
+    "edited_atlas_percent_including_blend": 6.47,
+    "sha256": "8a2355a9e516cf6b92057bb873b18fa9131748a4e544cd07f7b2dd9f469c9856"
+  }
+]

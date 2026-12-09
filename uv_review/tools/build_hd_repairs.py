@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Build seven manually reviewed experimental HD atlas repairs; not an automatic UV tool."""
+import argparse, hashlib, importlib.util, json, sys, tempfile, zipfile
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+p = argparse.ArgumentParser()
+p.add_argument('--dragonff', type=Path, required=True)
+p.add_argument('--skins', type=Path, required=True, help='PF_Skins root')
+p.add_argument('--originals', type=Path, required=True, help='sa-skins root')
+p.add_argument('--archives', type=Path, default=Path('new_archives'))
+p.add_argument('--out', type=Path, default=Path('uv_review/hd-repairs'))
+a = p.parse_args()
+sys.path.insert(0, str(a.dragonff))
+from gtaLib import dff, txd
+# Only the existing TXD writer and model renderer are used; no automatic UV proposal.
+spec = importlib.util.spec_from_file_location('renderer', Path(__file__).with_name('smart_uv.py'))
+s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
+entries = {
+ 14: ('bmori','bmori','skin replaces white forearm area',14),
+ 15: ('bmost','bmost','jeans replaces shoe graphics on lower legs',15),
+ 93: ('wfyst','wfyst','dark fabric replaces bare upper torso',122),
+ 115: ('vla2','vla2','jacket fabric replaces exposed upper back',115),
+ 117: ('triada','TRIADA','suit fabric replaces mismapped back detail',117),
+ 122: ('dnb2','DNB2','shirt fabric replaces bare front and shoulders',122),
+ 295: ('torino','torino','jacket fabric replaces exposed upper arms',295),
+}
+
+def make(ident):
+    e=Image.open(a.skins/'Authentic_Peds_Remaster'/f'SkinID{ident}.png').convert('RGBA')
+    assert e.size == (1024,1024) and e.getchannel('A').getextrema() == (255,255)
+    mask=Image.new('L',e.size); d=ImageDraw.Draw(mask)
+    if ident == 14:
+        box=(495,252,1024,532); donor=e.crop((10,100,380,420)).resize((529,280),Image.Resampling.LANCZOS)
+        d.polygon([(496,326),(553,304),(614,254),(720,314),(1022,349),(1023,509),(500,531)],fill=255)
+    elif ident == 15:
+        box=(548,376,786,626); donor=e.crop((308,376,546,626)); d.rectangle((565,382,784,621),fill=255)
+    elif ident == 93:
+        box=(632,0,1024,330)
+        donor=Image.open(a.skins/'Authentic_Peds_Remaster'/'SkinID122.png').convert('RGBA').crop((470,550,700,690)).resize((392,330),Image.Resampling.LANCZOS)
+        d.rectangle((632,0,1023,325),fill=255)
+    elif ident == 115:
+        box=(0,240,166,530); donor=e.crop((240,240,406,530)); d.polygon([(0,250),(166,280),(166,508),(0,529)],fill=255)
+    elif ident == 117:
+        box=(180,0,440,310); donor=e.crop((0,690,260,1000)).resize((260,310),Image.Resampling.LANCZOS); d.rectangle((180,0,439,309),fill=255)
+    elif ident == 122:
+        box=(0,500,416,712); donor=e.crop((440,525,700,702)).resize((416,212),Image.Resampling.LANCZOS); d.rectangle((0,505,414,709),fill=255)
+    elif ident == 295:
+        box=(835,0,1024,360); donor=e.crop((0,10,189,370)); d.rectangle((838,0,1023,349),fill=255)
+    layer=e.copy(); layer.paste(donor,box[:2]); blend=mask.filter(ImageFilter.GaussianBlur(2))
+    fixed=Image.composite(layer,e,blend)
+    if not np.array_equal(np.asarray(fixed)[np.asarray(blend)==0],np.asarray(e)[np.asarray(blend)==0]):
+        raise ValueError('pixels changed outside edited area')
+    return e, fixed, float((np.asarray(blend)>0).mean()*100)
+
+a.out.mkdir(parents=True,exist_ok=True)
+index={}
+for path in sorted(a.archives.glob('GTA-SA-Peds-OriginalNames-*.zip')):
+    with zipfile.ZipFile(path) as z:
+        for r in json.loads(z.read('manifest.json')): index[r['id']]=(path,r)
+allrows=[]
+for part,ids in [(1,[14,15,93,115]),(2,[117,122,295])]:
+    path=a.out/f'HD-repairs-experimental-{part:02}.zip'
+    rows=[]
+    with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+        for ident in ids:
+            model,target,description,donor_id=entries[ident]
+            basepath,meta=index[ident]
+            if meta['filename'] != model+'.txd' or meta['texture'].lower()!=target.lower() or not meta['enhanced']: raise ValueError('manifest mismatch')
+            enhanced,fixed,area=make(ident)
+            with zipfile.ZipFile(basepath) as basezip: source=basezip.read('txd/'+meta['filename'])
+            base=txd.txd();base.load_memory(source)
+            match=[t for t in base.native_textures if t.name.lower()==target.lower()]
+            if len(match)!=1 or bytes(match[0].to_rgba())!=enhanced.tobytes(): raise ValueError('enhanced baseline mismatch')
+            result=s.replace_texture(source,target,fixed)
+            output=txd.txd();output.load_memory(result)
+            outtex=[t for t in output.native_textures if t.name.lower()==target.lower()]
+            if len(outtex)!=1 or bytes(outtex[0].to_rgba())!=fixed.tobytes() or len(base.native_textures)!=len(output.native_textures): raise ValueError('output mismatch')
+            for t in base.native_textures:
+                if t.name.lower()!=target.lower():
+                    others=[x for x in output.native_textures if x.name==t.name]
+                    if len(others)!=1 or others[0].to_mem()!=t.to_mem(): raise ValueError('additional texture changed')
+            original=Image.open(a.skins/f'SkinID{ident}.png').convert('RGBA')
+            mesh=dff.dff();mesh.load_file(str(a.originals/'public/skins'/f'{model}.dff'))
+            old=txd.txd();old.load_file(str(a.originals/'public/skins'/f'{model}.txd'))
+            preview=Path(tmp)/str(ident);preview.mkdir()
+            missing=s.model_preview(mesh,old,target,original,enhanced,fixed,preview)
+            if missing: raise ValueError(f'missing preview textures: {missing}')
+            (a.out/f'preview-{ident}.jpg').write_bytes((preview/'model-preview.jpg').read_bytes())
+            z.writestr('txd/'+meta['filename'],result)
+            rows.append({'id':ident,'filename':meta['filename'],'texture':target,'description':description,'enhanced_donor_id':donor_id,'edited_atlas_percent_including_blend':round(area,2),'sha256':hashlib.sha256(result).hexdigest()})
+        z.writestr('manifest.json',json.dumps(rows,indent=2)+'\n')
+        z.writestr('README.txt','EXPERIMENTAL partial HD repairs only; no in-game testing. Back up gta3.img. Install base first, then these TXDs last. Original gta3.img filenames, not numeric IDs. Details and previews: uv_review/hd-repairs/README.md.\n')
+    with zipfile.ZipFile(path) as z:
+        if z.testzip(): raise ValueError('CRC error')
+        for r in rows:
+            if hashlib.sha256(z.read('txd/'+r['filename'])).hexdigest()!=r['sha256']: raise ValueError('ZIP mismatch')
+    allrows.extend(rows)
+(a.out/'manifest-all.json').write_text(json.dumps(allrows,indent=2)+'\n')
+print(json.dumps(allrows,indent=2))
