@@ -1,4 +1,4 @@
-"""Render two orthogonal profile views for parts 03 and 04.
+"""Render two orthogonal profile views for selected repair parts.
 
 Software preview only, not a replacement for in-game testing.
 """
@@ -11,6 +11,7 @@ parser.add_argument('--dragonff',type=Path,required=True)
 parser.add_argument('--originals',type=Path,required=True)
 parser.add_argument('--archives',type=Path,default=Path('new_archives'))
 parser.add_argument('--out',type=Path,default=Path('uv_review/original-region-repairs'))
+parser.add_argument('--parts',type=int,nargs='+',default=[3,4])
 args=parser.parse_args()
 sys.path.insert(0,str(args.dragonff))
 from gtaLib import dff,txd
@@ -20,7 +21,7 @@ idx={}
 for p in args.archives.glob('GTA-SA-Peds-OriginalNames-*.zip'):
  with zipfile.ZipFile(p) as z:
   for x in json.loads(z.read('manifest.json')): idx[x['id']]=(p,x)
-for part in [3,4]:
+for part in args.parts:
  with zipfile.ZipFile(out/f'Original-region-repairs-{part:02}.zip') as zz:
   for r in json.loads(zz.read('manifest.json')):
    i=r['id'];p,meta=idx[i];model=Path(meta['filename']).stem;name=meta['texture'].lower()
