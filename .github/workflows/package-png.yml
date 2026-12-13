@@ -1,0 +1,45 @@
+name: Package PNG design collection
+
+on:
+  push:
+    branches:
+      - arena/5424b8af-for-arena
+    paths:
+      - .github/workflows/package-png.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Create and verify PNG-only ZIP
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          from zipfile import ZipFile, ZIP_STORED
+          files = subprocess.check_output(['git', 'ls-files', '-z', '*.png']).decode().split('\0')
+          files = [p for p in files if p]
+          assert files, 'No tracked PNG files found'
+          with ZipFile('All_Designs_PNG.zip', 'w', ZIP_STORED, allowZip64=True) as archive:
+              for path in files:
+                  assert Path(path).is_file(), path
+                  archive.write(path, path)
+          with ZipFile('All_Designs_PNG.zip') as archive:
+              assert len(archive.infolist()) == len(files)
+              assert archive.testzip() is None
+          print('Packaged and verified', len(files), 'PNG files')
+          PY
+      - name: Upload and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload designs-png-collection-20261028 All_Designs_PNG.zip --clobber
+          gh release edit designs-png-collection-20261028 --draft=false
