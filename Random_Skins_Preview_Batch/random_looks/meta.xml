@@ -1,0 +1,9 @@
+<meta>
+    <info author="Skin texture preview" name="Random looks - first four" type="script" version="1.0" />
+    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" />
+    <file src="txd/98.txd" />
+    <file src="txd/116.txd" />
+    <file src="txd/164.txd" />
+    <file src="txd/271.txd" />
+</meta>
