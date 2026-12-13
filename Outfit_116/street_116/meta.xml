@@ -1,0 +1,6 @@
+<meta>
+  <info name="White tee and gray shorts - skin 116" author="Arena" version="1.0" type="script" />
+  <script src="client.lua" type="client" />
+  <script src="server.lua" type="server" />
+  <file src="street.txd" />
+</meta>
