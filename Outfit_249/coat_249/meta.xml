@@ -1,0 +1,6 @@
+<meta>
+  <info name="Black overcoat and gray suit - skin 249" author="Arena" version="1.0" type="script" />
+  <script src="client.lua" type="client" />
+  <script src="server.lua" type="server" />
+  <file src="coat.txd" />
+</meta>
