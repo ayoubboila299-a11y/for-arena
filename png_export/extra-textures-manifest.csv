@@ -1,0 +1,25 @@
+id,png,txd,texture,width,height,png_sha256
+12,extra textures/watchcro/12.png,bfyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+19,extra textures/watchcro/19.png,bmydj.txd,watchcro,128,64,251d821419a57bb8a6314e084178611a3ddf229d669427b759a1d7fe2621c56c
+19,extra textures/neckcross/19.png,bmydj.txd,neckcross,64,64,3d3639f20c91993262159b04975c3f7c0acfdab40acc61529669d77a60b400be
+21,extra textures/neckcross/21.png,bmycr.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+28,extra textures/neckcross/28.png,bmydrug.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+30,extra textures/neckcross/30.png,hmydrug.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+40,extra textures/watchcro/40.png,hfyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+46,extra textures/watchcro/46.png,hmyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+47,extra textures/neckcross/47.png,hmycr.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+55,extra textures/watchcro/55.png,ofyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+91,extra textures/watchcro/91.png,wfyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+93,extra textures/earing/93.png,wfyst.txd,earing,64,64,b4c51db53b71c2b5d4510d2f2674aa0068b1420aa8dcd9e5e8c89b6380e91de9
+98,extra textures/watchcro/98.png,wmyri.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+100,extra textures/neckcross/100.png,wmycr.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+107,extra textures/neckcross/107.png,fam3.txd,neckcross,64,64,3d3639f20c91993262159b04975c3f7c0acfdab40acc61529669d77a60b400be
+110,extra textures/neckcross/110.png,lsv3.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+115,extra textures/neckcross/115.png,vla2.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+116,extra textures/neckcross/116.png,vla3.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+141,extra textures/specsm/141.png,sofybu.txd,specsm,64,64,82b87abdb84fbc6dfe81a0a5bb650100d23b52da04b5698f436d62d5b8d4d305
+156,extra textures/specsm/156.png,bmobar.txd,specsm,64,64,80cda9192434c1fe8aa877a45cd3c26caa0682a1faebece76ba7e9770227b156
+174,extra textures/neckcross/174.png,sfr2.txd,neckcross,64,64,2abeb724212ed9e8c227f5e8fd0a9e39570acce4033ca4fa7d84d58d7b13faf3
+223,extra textures/watchcro/223.png,shmycr.txd,watchcro,128,64,3ecf281419b63563c120981fa1cd04432ae4791bb3c186aa44f0b28a7104578d
+233,extra textures/earing/233.png,swfyst.txd,earing,64,64,b4c51db53b71c2b5d4510d2f2674aa0068b1420aa8dcd9e5e8c89b6380e91de9
+249,extra textures/glasses/249.png,bmypimp.txd,glasses,16,16,513c60403ce26248baf145c80129bb94c786440caf0361c8e01c4276ed3432eb

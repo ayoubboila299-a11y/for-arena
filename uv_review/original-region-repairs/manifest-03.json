@@ -1,0 +1,146 @@
+[
+  {
+    "id": 26,
+    "filename": "wmybp.txd",
+    "texture": "WMYBP",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        368,
+        490,
+        640,
+        660
+      ]
+    ],
+    "replaced_atlas_percent": 4.41,
+    "source_original_txd_sha256": "7d21d72e15c0ae5063e932dc203de76215729e51cc3e7df147eb7c644b43ab89",
+    "sha256": "99c35264fe7989549010433049bbd47c8d8ac28297a77fdbe70350131d27bfe2"
+  },
+  {
+    "id": 52,
+    "filename": "wmymoun.txd",
+    "texture": "mount2",
+    "original_dimensions": [
+      128,
+      128
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        356,
+        0,
+        1024,
+        500
+      ]
+    ],
+    "replaced_atlas_percent": 31.85,
+    "source_original_txd_sha256": "c8db7bcfc53d8c8586fe1d67b3257540ce2f522e5c7b2efb1a1cd87ac326fabc",
+    "sha256": "fe6205dfbb9ad44b61d57c52e8731d39ef3db81087569d9585741cecefc4651b"
+  },
+  {
+    "id": 71,
+    "filename": "wmysgrd.txd",
+    "texture": "WMYSGRD",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        640,
+        120,
+        1024,
+        320
+      ]
+    ],
+    "replaced_atlas_percent": 7.32,
+    "source_original_txd_sha256": "71515f468e277d50885a8d2cea5497bb08a81f8e5cc32c08d6acf74319e50f63",
+    "sha256": "be1ca166d0ecfc54b320fb1db6ead597c6c4e1f88ce0e35fee3bf692d3721bdc"
+  },
+  {
+    "id": 116,
+    "filename": "vla3.txd",
+    "texture": "vla3",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        550,
+        0,
+        1024,
+        686
+      ]
+    ],
+    "replaced_atlas_percent": 31.01,
+    "source_original_txd_sha256": "946eb7466a7d245245162ef8d261d91a6088173eba4165d8d888bdc948df1f32",
+    "sha256": "1e4aa244320bf4ef5104edd8b6af668a73e2dfc824629d21a75140523b47e116"
+  },
+  {
+    "id": 232,
+    "filename": "swfost.txd",
+    "texture": "swfost",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        640,
+        420,
+        1024,
+        720
+      ]
+    ],
+    "replaced_atlas_percent": 10.99,
+    "source_original_txd_sha256": "cc319fda9da014444e4427a95fa4fd1b5eecddb9a038238094bb6305947a858c",
+    "sha256": "a8aaa74ea276bd67bc0722c49556fbe46063f36e15e9cbb4c97a4fb2fdec20d8"
+  },
+  {
+    "id": 278,
+    "filename": "lvfd1.txd",
+    "texture": "LVFD1",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        512,
+        760,
+        910,
+        975
+      ]
+    ],
+    "replaced_atlas_percent": 8.16,
+    "source_original_txd_sha256": "3640ae5b2233693e9199b9ac8a3e1cbf874d231d951db2cfecf1e80bf29c9adb",
+    "sha256": "be01604454957d7e2d9cf07d2bcf928ea516a1c212158099bf4492b6c1131d87"
+  }
+]
