@@ -32,6 +32,7 @@ import ai
 import tools
 import ui
 import perf
+import dff_preview
 
 
 def _mb(n: int) -> str:
@@ -60,6 +61,7 @@ class SkinBot(commands.Bot):
 
     async def setup_hook(self):
         self.tree.add_command(edit_command)
+        self.tree.add_command(inspect_dff_command)
         self.tree.add_command(recolor_command)
         self.tree.add_command(skin_command)
         self.tree.add_command(random_command)
@@ -472,22 +474,12 @@ class EditModal(discord.ui.Modal, title="تعديل على النتيجة"):
             return
 
 
-        embed = ui.result_embed(1, 1, self.prompt.value)
-        embed.set_footer(text="إعادة لمحاولة جديدة · تعديل للبناء عليها")
-
-        file = discord.File(io.BytesIO(result), filename="edited.png")
-        embed.set_image(url="attachment://edited.png")
-
         await loader.dismiss()
-        msg = await interaction.followup.send(embed=embed, file=file, view=RetryView())
-        bot.edit_cache[msg.id] = {
-            "prompt": self.prompt.value,
-            "image": data["result"],
-            "ref": None,
-            "mask": data.get("mask"),
-            "result": result,
-            "channel_id": interaction.channel_id,
-        }
+        await _send_multi_results(
+            interaction, self.prompt.value, data["result"], None,
+            [(provider, result, "")], True, "", data.get("mask"), data.get("dff")
+        )
+
 
 
 # ===============================================================
@@ -523,7 +515,7 @@ class RetryView(discord.ui.View):
             await loader.dismiss()
             await _send_multi_results(
                 interaction, data["prompt"], data["image"], data["ref"],
-                results, enhanced, gemini_err, data.get("mask"),
+                results, enhanced, gemini_err, data.get("mask"), data.get("dff"),
             )
         except Exception as e:
             await loader.dismiss()
@@ -589,6 +581,53 @@ async def panel_command(interaction: discord.Interaction):
     await interaction.response.send_message("تم نشر اللوحة الرئيسية.", ephemeral=True)
 
 
+def _dff_summary(report: dict) -> str:
+    name = discord.utils.escape_markdown(str(report["texture"])[:80])
+    return (f"خامة: `{name}` · رؤوس: {report['vertices']} · مثلثات: {report['triangles']}\n"
+            f"رؤوس UV خارج 0–1: {report['uv_outside_vertices']} · "
+            f"الصورة: {report['image_width']}×{report['image_height']}\n"
+            "المعاينة ثابتة تقريبية؛ UV الملتف يكرر الخامة. لا تشمل الأنيميشن أو إضاءة اللعبة. تأكد يدويًا من تطابق الخامة مع DFF.")
+
+
+async def _send_dff_report(interaction, report, views, uv, title):
+    summary = discord.Embed(title=f"فحص DFF — {title}", description=_dff_summary(report), color=ui.PURPLE)
+    summary.set_image(url="attachment://dff_views.png")
+    atlas = discord.Embed(title="شبكة UV على الخامة", description="الخطوط الخضراء توضح المثلثات؛ لا تثبت جودة التصميم أو توافق الخامة تلقائيًا.", color=ui.PURPLE)
+    atlas.set_image(url="attachment://uv_map.png")
+    await interaction.followup.send(embeds=[summary, atlas], files=[
+        discord.File(io.BytesIO(views), filename="dff_views.png"),
+        discord.File(io.BytesIO(uv), filename="uv_map.png")], allowed_mentions=discord.AllowedMentions.none())
+
+
+@app_commands.command(name="inspect_dff", description="افحص DFF وخامة واعرض المجسم وشبكة UV")
+@app_commands.describe(dff="ملف DFF للشخصية", texture="صورة خامة الشخصية PNG أو JPG")
+async def inspect_dff_command(interaction: discord.Interaction, dff: discord.Attachment, texture: discord.Attachment):
+    if not can_use(interaction):
+        await not_allowed(interaction)
+        return
+    if not dff.filename.lower().endswith('.dff') or dff.size <= 0 or dff.size > dff_preview.MAX_DFF_BYTES:
+        await interaction.response.send_message("أرفق ملف DFF لا يزيد عن 4MB.", ephemeral=True)
+        return
+    if not texture.content_type or not texture.content_type.startswith('image/') or texture.size > ai.MAX_IMAGE_BYTES:
+        await interaction.response.send_message("أرفق صورة خامة لا تزيد عن 12MB.", ephemeral=True)
+        return
+    bot.touch(interaction.channel_id)
+    await interaction.response.defer(thinking=True)
+    loader = Loader(interaction, "فحص المجسم وUV…")
+    try:
+        await loader.start()
+        dff_bytes, texture_bytes = await dff.read(), await texture.read()
+        report, views, uv = await perf.run_heavy(dff_preview.inspect_and_render, dff_bytes, texture_bytes)
+        await loader.dismiss()
+        await _send_dff_report(interaction, report, views, uv, "قبل أي تعديل")
+    except dff_preview.PreviewError as exc:
+        await loader.dismiss()
+        await interaction.followup.send(f"⚠️ {exc}", ephemeral=True)
+    except Exception:
+        await loader.dismiss()
+        await interaction.followup.send("تعذر فحص الملف. تحقق من DFF والخامة وحاول مجددًا.", ephemeral=True)
+
+
 # ===============================================================
 #  أمر /edit — كل النتائج الناجحة من غير ذكر أسماء الموديلات
 # ===============================================================
@@ -598,6 +637,7 @@ async def panel_command(interaction: discord.Interaction):
     image="الصورة الأساسية (إجباري)",
     reference="صورة مرجعية إضافية (اختياري)",
     mask="اختياري: أبيض للتعديل وأسود للحماية، بنفس أبعاد السكن",
+    dff="ملف DFF للشخصية: فحص ومعاينات قبل وبعد التعديل (اختياري)",
 )
 async def edit_command(
     interaction: discord.Interaction,
@@ -605,6 +645,7 @@ async def edit_command(
     image: discord.Attachment,
     reference: discord.Attachment | None = None,
     mask: discord.Attachment | None = None,
+    dff: discord.Attachment | None = None,
 ):
     if not can_use(interaction):
         await not_allowed(interaction)
@@ -625,6 +666,10 @@ async def edit_command(
             await interaction.response.send_message("كل المرفقات لازم تكون صور ثابتة وأقل من 12MB.", ephemeral=True)
             return
 
+    if dff and (not dff.filename.lower().endswith(".dff") or dff.size > dff_preview.MAX_DFF_BYTES or dff.size <= 0):
+        await interaction.response.send_message("أرفق ملف DFF لا يزيد عن 4MB.", ephemeral=True)
+        return
+
     bot.touch(interaction.channel_id)
     await interaction.response.defer(thinking=True)
 
@@ -639,15 +684,19 @@ async def edit_command(
         img_bytes = await image.read()
         ref_bytes = await reference.read() if reference else None
         mask_bytes = await mask.read() if mask else None
+        dff_bytes = await dff.read() if dff else None
 
         # كل الموديلات — نرجع كل النتائج الناجحة (من غير أسماء الموديلات)
         await loader.start()
+        if dff_bytes:
+            report, before, uv = await perf.run_heavy(dff_preview.inspect_and_render, dff_bytes, img_bytes)
+            await _send_dff_report(interaction, report, before, uv, "قبل التعديل")
         results, enhanced, gemini_err = await perf.run_ai(
             ai.generate_all_models, prompt, img_bytes, ref_bytes, None, mask_bytes
         )
         await loader.dismiss()
         await _send_multi_results(
-            interaction, prompt, img_bytes, ref_bytes, results, enhanced, gemini_err, mask_bytes
+            interaction, prompt, img_bytes, ref_bytes, results, enhanced, gemini_err, mask_bytes, dff_bytes
         )
     except ValueError as e:
         await loader.dismiss()
@@ -671,6 +720,7 @@ async def _send_multi_results(
     enhanced: bool = False,
     gemini_err: str = "",
     mask_bytes: bytes | None = None,
+    dff_bytes: bytes | None = None,
 ):
     """يعرض كل النتائج الناجحة من غير ذكر أسماء الموديلات، والأخطاء تتروح للوغ"""
     ok = [r for r in results if r[1] is not None]
@@ -706,13 +756,28 @@ async def _send_multi_results(
         filename = f"result_{i}.png"
         embed = ui.result_embed(i, len(ok), prompt)
         embed.set_image(url=f"attachment://{filename}")
-        embed.set_footer(text="نتيجة تقديرية؛ افحصها على DFF وداخل MTA. التعديل يخص هذه النتيجة.")
-        msg = await interaction.followup.send(
-            file=discord.File(io.BytesIO(data), filename=filename), embed=embed, view=RetryView()
-        )
+        embeds = [embed]
+        files = [discord.File(io.BytesIO(data), filename=filename)]
+        if dff_bytes:
+            try:
+                report, views, uv_after = await perf.run_heavy(dff_preview.inspect_and_render, dff_bytes, data)
+                files.append(discord.File(io.BytesIO(views), filename="preview.png"))
+                preview = discord.Embed(title="معاينة ثابتة بعد التعديل", description=_dff_summary(report), color=ui.PURPLE)
+                preview.set_image(url="attachment://preview.png")
+                embeds.append(preview)
+                files.append(discord.File(io.BytesIO(uv_after), filename="uv_after.png"))
+                uv_embed = discord.Embed(title="شبكة UV بعد التعديل", description="للمراجعة البصرية فقط؛ الشبكة لا تؤكد سلامة التصميم.", color=ui.PURPLE)
+                uv_embed.set_image(url="attachment://uv_after.png")
+                embeds.append(uv_embed)
+                embed.set_footer(text="معاينة تقريبية ثابتة؛ ليست اختبارًا داخل MTA.")
+            except Exception:
+                embed.set_footer(text="تعذرت معاينة هذه النتيجة؛ لم تُفحص على المجسم.")
+        else:
+            embed.set_footer(text="بدون DFF لم تُفحص النتيجة على المجسم. أرفقه في /edit.")
+        msg = await interaction.followup.send(files=files, embeds=embeds, view=RetryView(), allowed_mentions=discord.AllowedMentions.none())
         bot.edit_cache[msg.id] = {
             "prompt": prompt, "image": img_bytes, "ref": ref_bytes, "mask": mask_bytes,
-            "result": data, "channel_id": interaction.channel_id,
+            "dff": dff_bytes, "result": data, "channel_id": interaction.channel_id,
         }
 
 
