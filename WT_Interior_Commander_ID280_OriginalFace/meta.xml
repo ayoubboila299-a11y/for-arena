@@ -1,0 +1,5 @@
+<meta>
+    <info author="WT Commander skin" name="WT Interior Commander ID 280" type="script" />
+    <script src="client.lua" type="client" />
+    <file src="lapd1_WT_Commander.txd" />
+</meta>
