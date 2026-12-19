@@ -1,0 +1,6 @@
+<meta>
+    <info author="Gang ID287" name="Gang ID287 Realistic" type="script" />
+    <script src="client.lua" type="client" />
+    <file src="army_Realistic_2048.txd" />
+    <file src="army_Realistic_1024.txd" />
+</meta>
