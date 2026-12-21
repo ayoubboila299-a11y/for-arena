@@ -1,0 +1,44 @@
+[
+  {
+    "id": 174,
+    "filename": "sfr2.txd",
+    "texture": "SFR2",
+    "original_dimensions": [
+      128,
+      256
+    ],
+    "enhanced_dimensions": [
+      1024,
+      1024
+    ],
+    "rectangles_xyxy_exclusive": [
+      [
+        545,
+        307,
+        1024,
+        686
+      ],
+      [
+        520,
+        0,
+        1024,
+        120
+      ],
+      [
+        970,
+        680,
+        1024,
+        750
+      ],
+      [
+        0,
+        50,
+        180,
+        185
+      ]
+    ],
+    "replaced_atlas_percent": 25.73,
+    "source_original_txd_sha256": "011db3e5a46132d1302a9243305620c7f34f5d596eaeaa89f1942582e2aed6e6",
+    "sha256": "dd3b466f4b61c8350b4cc8292957bad717c40909cbe4c973ee372a6d09bf31f1"
+  }
+]
