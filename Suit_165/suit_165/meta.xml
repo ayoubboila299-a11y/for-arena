@@ -1,0 +1,7 @@
+<meta>
+  <info name="Black and beige suits - skin 165" author="Arena" version="1.0" type="script" />
+  <script src="client.lua" type="client" />
+  <script src="server.lua" type="server" />
+  <file src="variants/01.txd" />
+  <file src="variants/02.txd" />
+</meta>

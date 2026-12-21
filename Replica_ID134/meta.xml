@@ -1,0 +1,5 @@
+<meta>
+    <info author="Replica ID134" name="Striped Mannequin ID 134" type="script" />
+    <script src="client.lua" type="client" />
+    <file src="sbmotr2_Replica.txd" />
+</meta>

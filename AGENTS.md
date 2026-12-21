@@ -1,0 +1,3 @@
+# Skin design workflow
+
+For future MTA skin design tasks, use the applicable high-quality adaptations in `skin_design_tools/high_quality/` by default and consult the workflow and limitations in `skin_design_tools/README.md`; the unchanged originals are in `skin_design_tools/user_supplied/`. Preserve the original supplied files; make adaptations separately and test them. The tools assist, but do not replace checking the relevant DFF and UVs, reviewing the rendered model from multiple angles, iterating on visible issues, and delivering the requested editable layers. Respect explicit instructions to retain the original face or other features, avoid unwanted changes to texture resolution or hidden watermarks, and never represent software previews as an in-game test.

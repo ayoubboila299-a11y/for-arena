@@ -1,0 +1,12 @@
+<meta>
+  <info name="Streetwear outfits - skin 271" author="Arena" version="1.0" type="script" />
+  <script src="client.lua" type="client" />
+  <script src="server.lua" type="server" />
+  <file src="variants/01.txd" />
+  <file src="variants/02.txd" />
+  <file src="variants/03.txd" />
+  <file src="variants/04.txd" />
+  <file src="variants/05.txd" />
+  <file src="variants/06.txd" />
+  <file src="variants/07.txd" />
+</meta>

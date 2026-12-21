@@ -1,0 +1,31 @@
+name: Package original remastered TXDs
+
+on:
+  push:
+    branches:
+      - arena/5424b8af-for-arena
+    paths:
+      - .github/workflows/package-remastered-txd.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Download original TXDs and verify each file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/package_remastered_txd.py --output Remastered_TXD_Originals.zip
+      - name: Upload and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload remastered-original-txd-v1 Remastered_TXD_Originals.zip --clobber
+          gh release edit remastered-original-txd-v1 --draft=false

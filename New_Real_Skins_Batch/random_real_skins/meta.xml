@@ -1,0 +1,11 @@
+<meta>
+  <info name="Six new skin texture experiments" type="script" version="1.0" />
+  <script src="client.lua" type="client" />
+  <script src="server.lua" type="server" />
+  <file src="txd/7.txd" />
+  <file src="txd/23.txd" />
+  <file src="txd/28.txd" />
+  <file src="txd/50.txd" />
+  <file src="txd/91.txd" />
+  <file src="txd/123.txd" />
+</meta>

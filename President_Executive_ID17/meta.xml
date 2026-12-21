@@ -1,0 +1,6 @@
+<meta>
+    <info author="President Executive" name="Fictional President ID 17" type="script" />
+    <script src="client.lua" type="client" />
+    <file src="bmybu_President.txd" />
+    <file src="bmybu_President_1024.txd" />
+</meta>

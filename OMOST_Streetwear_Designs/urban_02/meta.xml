@@ -1,0 +1,7 @@
+<meta>
+    <info author="Arena" name="OMOST Streetwear" type="script" version="1.0" />
+    <script src="client.lua" type="client" />
+    <script src="server.lua" type="server" />
+    <file src="OMOST.txd" />
+    <file src="OMOST.dff" />
+</meta>
