@@ -1,6 +1,0 @@
-<meta>
-    <info name="Special Forces Lightning Unit 285" type="script" version="1.0" />
-    <script src="client.lua" type="client" />
-    <script src="server.lua" type="server" />
-    <file src="txd/swat.txd" />
-</meta>

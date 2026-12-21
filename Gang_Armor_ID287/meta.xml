@@ -1,5 +1,0 @@
-<meta>
-    <info author="Gang Armor" name="Gang Armor ID 287" type="script" />
-    <script src="client.lua" type="client" />
-    <file src="army_Gang.txd" />
-</meta>

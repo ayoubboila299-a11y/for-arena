@@ -1,7 +1,0 @@
-<meta>
-    <info name="Black suits 164 and 165" type="script" version="1.0" />
-    <script src="client.lua" type="client" />
-    <script src="server.lua" type="server" />
-    <file src="txd/164.txd" />
-    <file src="txd/165.txd" />
-</meta>

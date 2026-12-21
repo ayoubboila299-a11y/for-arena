@@ -1,6 +1,0 @@
-<meta>
-  <info name="Navy and white outfit - skin 59" author="Arena" version="1.0" type="script" />
-  <script src="client.lua" type="client" />
-  <script src="server.lua" type="server" />
-  <file src="omyri.txd" />
-</meta>
