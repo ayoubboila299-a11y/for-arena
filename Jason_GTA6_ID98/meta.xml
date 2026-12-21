@@ -1,6 +1,0 @@
-<meta>
-    <info author="Arena" name="Jason GTA VI inspired ID98" type="script" version="1.0" />
-    <script src="client.lua" type="client" />
-    <file src="wmyri.dff" />
-    <file src="wmyri.txd" />
-</meta>

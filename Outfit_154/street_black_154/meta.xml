@@ -1,6 +1,0 @@
-<meta>
-  <info name="Black streetwear - skin 154" author="Arena" version="1.0" type="script" />
-  <script src="client.lua" type="client" />
-  <script src="server.lua" type="server" />
-  <file src="wmybe.txd" />
-</meta>
