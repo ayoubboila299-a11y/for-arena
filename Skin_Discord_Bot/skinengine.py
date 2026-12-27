@@ -250,6 +250,22 @@ def fillfrom(a, src):
     return a[idx[0], idx[1]]
 
 
+def _grad_corr(a, b, mask):
+    """Correlation of gradient magnitudes inside the mask. Low-fidelity
+    editors (e.g. 4-step distilled models fed a 512px input) drift facial
+    features; that shows up as low gradient correlation vs the render."""
+    ga = np.abs(np.diff(a.astype(np.float32), axis=0)).mean(2)
+    gb = np.abs(np.diff(b.astype(np.float32), axis=0)).mean(2)
+    m = mask[:-1] & mask[1:]
+    if int(m.sum()) < 200:
+        return 1.0
+    x, y = ga[m], gb[m]
+    if x.std() < 1e-6 or y.std() < 1e-6:
+        return 1.0
+    c = np.corrcoef(x, y)[0, 1]
+    return 0.0 if not np.isfinite(c) else float(c)
+
+
 def bgm(a):
     med = np.median(a[:30].reshape(-1, 3), 0)
     L = np.abs(a.astype(int) - med).max(2) < 20
@@ -673,6 +689,8 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
     if not outfit:
         outfit = 'stylish modern street outfit, premium fabric detail'
 
+    wants_cover = any(k in outfit.lower() for k in
+                      ('mask', 'balaclava', 'veil', 'قناع', 'برقع', 'كمامة', 'لثام'))
     # ---- render part views and repaint them
     paintings = {}
     edits_ok = 0
@@ -694,6 +712,11 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
                 edited = backend.edit_image(Image.fromarray(view), prompt)
                 edited = edited.convert('RGB').resize((VIEW, VIEW), Image.LANCZOS)
                 arr = np.array(edited)
+                if part == 'HEAD' and not wants_cover:
+                    gc = _grad_corr(view, arr, mask)
+                    if gc < 0.35:
+                        raise RuntimeError(
+                            f'head edit drifted (gradient corr {gc:.2f}) — keeping original head')
                 edits_ok += 1
                 repainted = True
             except Exception as e:

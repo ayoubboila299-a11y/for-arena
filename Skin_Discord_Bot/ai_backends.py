@@ -630,7 +630,7 @@ class ChainedBackend:
                 continue  # backend simply does not offer this operation
             except Exception as e:
                 self._fails[key] = (fails + 1, now)
-                print(f'[ai] {b.name} failed ({op}): {str(e)[:180]}', flush=True)
+                print(f'[ai] {b.name} failed ({op}): {str(e)[:600]}', flush=True)
                 errs.append(f'{b.name}: {type(e).__name__}: {str(e)[:350]}')
         if not errs:
             errs.append('all backends skipped (circuit breaker: failed recently — '
