@@ -765,7 +765,20 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
     if inv.any() and V.any():
         canvas[inv] = fillfrom(np.clip(canvas, 0, 255), V)[inv]
     canvas = np.clip(canvas, 0, 255).astype(np.uint8)
-    canvas[~Mu] = (16, 15, 14)
+    # Grey-background leaks: texels whose only painting samples fell on the
+    # flat 128-grey background (face-centre seam, torso sides) get refilled
+    # from the nearest real texel instead of showing a grey stripe.
+    grey = Mu & (np.abs(canvas.astype(np.int16) - 128).max(2) <= 14)
+    valid = Mu & ~grey
+    if grey.any() and valid.any():
+        canvas[grey] = fillfrom(canvas, valid)[grey]
+        log(f'  cleaned {int(grey.sum())} grey-leak texels')
+    # Dilate island colours a few px into unused UV so dark slivers do not
+    # bleed at island borders (armpits etc.) under minification.
+    ring = (cv2.dilate(Mu.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0) & ~Mu
+    if ring.any():
+        canvas[ring] = fillfrom(canvas, Mu)[ring]
+    canvas[~Mu & ~ring] = (16, 15, 14)
 
     # optional belt (only when asked)
     belt_kw = ('belt' in outfit.lower()) or ('حزام' in outfit) or ('belts' in outfit.lower())

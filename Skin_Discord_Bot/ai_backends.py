@@ -18,6 +18,7 @@ and optionally caption(pil) -> str. `get_backend(env)` returns a chained
 backend that tries each configured backend in order.
 """
 import base64
+import contextlib
 import io
 import os
 import time
@@ -283,7 +284,8 @@ class GradioKontextBackend:
             return self._endpoint
         info = None
         try:
-            info = client.view_api(return_format='dict')
+            with contextlib.redirect_stdout(io.StringIO()):
+                info = client.view_api(return_format='dict')
         except Exception:
             info = None
         if not isinstance(info, dict) or not info.get('named_endpoints'):
@@ -352,6 +354,8 @@ class GradioKontextBackend:
             guidance_scale=2.5, steps=28))
         attempts.append(lambda: client.predict(path, prompt, True, 0, 1.0,
                                                api_name='/infer'))
+        if attempts:
+            attempts.append(attempts[0])  # one retry (transient queue/quota hiccups)
         errs = []
         try:
             result = None
@@ -417,7 +421,11 @@ class PollinationsBackend:
                     raise RuntimeError(f'HTTP {r.status_code}: {r.text[:250]}')
                 return _image_from_json(r.json())
             except Exception as e:
-                errs.append(f'{model}: {type(e).__name__}: {str(e)[:250]}')
+                msg = f'{model}: {type(e).__name__}: {str(e)[:250]}'
+                if '402' in str(e):
+                    msg += (' [needs $0.03/edit — earn free Quest balance at '
+                            'enter.pollinations.ai/quests]')
+                errs.append(msg)
         raise RuntimeError('Pollinations edits failed: ' + ' | '.join(errs))
 
 
@@ -468,11 +476,13 @@ class ChainedBackend:
             try:
                 result = fn(*args)
                 self._fails[key] = (0, now)
+                print(f'[ai] {op} ok via {b.name}', flush=True)
                 return result
             except NotImplementedError:
                 continue  # backend simply does not offer this operation
             except Exception as e:
                 self._fails[key] = (fails + 1, now)
+                print(f'[ai] {b.name} failed ({op}): {str(e)[:180]}', flush=True)
                 errs.append(f'{b.name}: {type(e).__name__}: {str(e)[:350]}')
         self.last_errors = errs
         raise RuntimeError('All AI backends failed for ' + op + ' -> ' + ' | '.join(errs))
