@@ -54,6 +54,8 @@ if not exist .env (
 )
 
 echo.
+echo [*] Checking for bot updates (needs internet, skipped if offline)...
+powershell -NoProfile -Command "try { Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/ayoubboila299-a11y/for-arena/arena/848edea1-for-arena/Skin_Discord_Bot/bot.py' -OutFile 'bot.py' -TimeoutSec 25 } catch { }"
 echo [*] Starting the bot...  (press Ctrl+C to stop)
 echo.
 python bot.py
