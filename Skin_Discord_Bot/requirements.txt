@@ -1,0 +1,7 @@
+discord.py>=2.3
+numpy
+pillow
+scipy
+opencv-python-headless
+requests
+gradio_client
