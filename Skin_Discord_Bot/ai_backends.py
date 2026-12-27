@@ -2,16 +2,18 @@
 Free AI backends for the skin bot (mix of free models, tried in order).
 
 Order (best first):
-  1. Hugging Face Inference    (free token)  - SDXL img2img via
-     router.huggingface.co/hf-inference (the old api-inference host was
-     decommissioned and no longer resolves), BLIP captioning.
-  2. Cloudflare Workers AI     (free account) - SDXL txt2img, SD1.5 img2img.
-  3. Gradio Space FLUX.1-Kontext-dev          - img2img editing. Uses the
-     HF token's ZeroGPU quota when HF_TOKEN is set (anonymous calls hit a
-     strict limit). Needs the optional `gradio_client` package.
-  4. Pollinations              (free key)     - img2img edits via
-     gen.pollinations.ai/v1/images/edits (model kontext) + legacy txt2img.
-     The engine never splats concept images onto the UV.
+  1. Gradio Space FLUX.1-Kontext-dev - img2img editing (endpoint auto-
+     discovered). Uses the HF token's ZeroGPU quota when HF_TOKEN is set;
+     the daily quota can run out mid-run, hence the fallbacks below.
+  2. Pollinations                - legacy keyless kontext img2img
+     (image.pollinations.ai, needs a public URL for the view) and, with a
+     free API key, gen.pollinations.ai/v1/images/edits.
+  3. Cloudflare Workers AI       - FLUX.2-klein-4b img2img (multipart),
+     SD1.5 img2img JSON.
+  4. Hugging Face Inference      - SD3-medium via the router; currently
+     returns 402 (Inference Providers billing) without a payment method,
+     so it is only a last resort. BLIP captioning also via HF.
+  The engine never splats concept images onto the UV.
 
 Every backend exposes: edit_image(pil, prompt) -> pil, gen_image(prompt) -> pil,
 and optionally caption(pil) -> str. `get_backend(env)` returns a chained
@@ -49,6 +51,10 @@ def _hf_error_hint(status, body):
     elif status == 410:
         hint = ('model deprecated on the hf-inference provider (410 Gone) — '
                 'SDXL/FLUX were removed; use SD3-medium which is still served.')
+    elif status == 402:
+        hint = ('HF Inference Providers billing required (add a card for '
+                '$0.10/mo credits) — without a card HF editing is unavailable; '
+                'Kontext/Pollinations/Cloudflare are the free paths.')
     elif status == 503:
         hint = 'model loading, try again in a bit.'
     else:
@@ -58,7 +64,7 @@ def _hf_error_hint(status, body):
 
 def _model_unavailable(e):
     s = str(e)
-    return 'HTTP 404' in s or 'HTTP 410' in s
+    return 'HTTP 404' in s or 'HTTP 410' in s or 'HTTP 402' in s
 
 
 def _image_from_json(data):
@@ -199,37 +205,78 @@ class CloudflareBackend:
         self.headers = {'Authorization': f'Bearer {token}',
                         'Content-Type': 'application/json'}
 
-    def _run(self, model, payload):
-        r = requests.post(f'{self.base}/{model}', headers=self.headers,
-                          json=payload, timeout=300)
+    def _check(self, r):
         if r.status_code >= 400:
             hint = ''
             if '5018' in r.text or 'not allowed to access' in r.text:
                 hint = ('this account is not allowed to run that model (5018) — '
-                        'the SD1.5 img2img model may be unavailable for the account; '
                         'check Workers AI model access in the dashboard.')
             elif r.status_code == 403:
                 hint = ('token lacks Workers AI permission — the API token must be '
                         'an Account token with Workers AI Execute/Edit permission.')
             raise RuntimeError(
                 f'HTTP {r.status_code}: {hint} {r.text[:300]}'.strip())
+
+    def _result_image(self, data):
+        result = (data or {}).get('result') or {}
+        img = result.get('image')
+        if isinstance(img, str) and img:
+            if img.startswith('data:'):
+                img = img.split(',', 1)[1]
+            return _from_bytes(base64.b64decode(img))
+        if isinstance(result.get('images'), list) and result['images']:
+            return _image_from_json({'data': result['images']})
+        raise ValueError(f'unexpected Workers AI response: {str(data)[:200]}')
+
+    def _run(self, model, payload):
+        r = requests.post(f'{self.base}/{model}', headers=self.headers,
+                          json=payload, timeout=300)
+        self._check(r)
         if 'image' in r.headers.get('content-type', ''):
             return _from_bytes(r.content)
-        data = r.json()
-        img_b64 = (data.get('result') or {}).get('image')
-        if img_b64:
-            return _from_bytes(base64.b64decode(img_b64))
-        raise ValueError(f'unexpected Workers AI response for {model}')
+        return self._result_image(r.json())
+
+    def _run_multipart(self, model, prompt, pil, as_b64=False):
+        """FLUX.2-klein on Workers AI takes multipart form data."""
+        auth = {'Authorization': self.headers['Authorization']}
+        files = None
+        data = {'prompt': prompt, 'width': '1024', 'height': '1024'}
+        if as_b64:
+            data['image'] = base64.b64encode(_to_png_bytes(pil)).decode()
+        else:
+            files = {'image': ('view.png', _to_png_bytes(pil), 'image/png')}
+        r = requests.post(f'{self.base}/{model}', headers=auth,
+                          files=files, data=data, timeout=300)
+        self._check(r)
+        if 'image' in r.headers.get('content-type', ''):
+            return _from_bytes(r.content)
+        return self._result_image(r.json())
 
     def gen_image(self, prompt):
-        return self._run('@cf/stabilityai/stable-diffusion-xl-base-1.0',
-                         {'prompt': prompt, 'width': 1024, 'height': 1024, 'num_steps': 20})
+        try:
+            return self._run('@cf/black-forest-labs/flux-1-schnell',
+                             {'prompt': prompt, 'steps': 4})
+        except Exception:
+            return self._run('@cf/stabilityai/stable-diffusion-xl-base-1.0',
+                             {'prompt': prompt, 'width': 1024, 'height': 1024, 'num_steps': 20})
 
     def edit_image(self, pil, prompt, strength=0.85):
-        b64 = base64.b64encode(_to_png_bytes(pil)).decode()
-        return self._run('@cf/runwayml/stable-diffusion-v1-5-img2img',
-                         {'prompt': prompt, 'image': b64, 'strength': strength,
-                          'guidance': 7.5, 'steps': 30})
+        errs = []
+        for model, as_b64 in (('@cf/black-forest-labs/flux-2-klein-4b', False),
+                              ('@cf/black-forest-labs/flux-2-klein-4b', True),
+                              ('@cf/black-forest-labs/flux-2-klein-9b', False)):
+            try:
+                return self._run_multipart(model, prompt, pil, as_b64=as_b64)
+            except Exception as e:
+                errs.append(f'{model}({"b64" if as_b64 else "file"}): {str(e)[:220]}')
+        try:
+            b64 = base64.b64encode(_to_png_bytes(pil)).decode()
+            return self._run('@cf/runwayml/stable-diffusion-v1-5-img2img',
+                             {'prompt': prompt, 'image': b64, 'strength': strength,
+                              'guidance': 7.5, 'steps': 30})
+        except Exception as e:
+            errs.append(f'sd1.5-img2img: {str(e)[:220]}')
+        raise RuntimeError('Cloudflare edits failed: ' + ' | '.join(errs))
 
 
 def _extract_image(result):
@@ -346,14 +393,10 @@ class GradioKontextBackend:
             attempts.append(lambda: client.predict(*values, api_name=api_name))
         # fallbacks: correct app.py order (image, prompt, seed, randomize, guidance, steps)
         attempts.append(lambda: client.predict(path, prompt, 0, True, 2.5, 28,
-                                               api_name='/infer'))
-        attempts.append(lambda: client.predict(path, prompt, 0, True, 2.5, 28,
                                                fn_index=0))
         attempts.append(lambda: client.predict(
             input_image=path, prompt=prompt, seed=0, randomize_seed=True,
             guidance_scale=2.5, steps=28))
-        attempts.append(lambda: client.predict(path, prompt, True, 0, 1.0,
-                                               api_name='/infer'))
         if attempts:
             attempts.append(attempts[0])  # one retry (transient queue/quota hiccups)
         errs = []
@@ -403,11 +446,81 @@ class PollinationsBackend:
         r.raise_for_status()
         return _from_bytes(r.content)
 
+    def _host_image_url(self, pil):
+        """Upload the view png to a free host, return its public URL
+        (the legacy Pollinations img2img endpoint takes image URLs)."""
+        data = _to_png_bytes(pil)
+        # 1) Pollinations media upload
+        try:
+            r = requests.post('https://media.pollinations.ai/upload',
+                              files={'file': ('view.png', data, 'image/png')},
+                              timeout=120)
+            if r.ok:
+                url = None
+                try:
+                    j = r.json()
+                    stack = [j]
+                    while stack and not url:
+                        cur = stack.pop()
+                        if isinstance(cur, dict):
+                            for k in ('url', 'link', 'path'):
+                                if isinstance(cur.get(k), str) and cur[k].startswith('http'):
+                                    url = cur[k]; break
+                            stack.extend(cur.values())
+                        elif isinstance(cur, list):
+                            stack.extend(cur)
+                except Exception:
+                    txt = r.text.strip()
+                    url = txt if txt.startswith('http') else None
+                if url:
+                    return url
+        except Exception:
+            pass
+        # 2) Catbox anonymous upload (returns plain-text URL)
+        r = requests.post('https://catbox.moe/user/api.php',
+                          data={'reqtype': 'fileupload'},
+                          files={'fileToUpload': ('view.png', data, 'image/png')},
+                          timeout=180)
+        r.raise_for_status()
+        url = r.text.strip()
+        if url.startswith('http'):
+            return url
+        raise RuntimeError(f'image host upload failed: {r.text[:200]}')
+
+    def _edit_legacy(self, pil, prompt):
+        """Keyless: GET image.pollinations.ai/prompt/...?model=kontext&image=<url>
+        (anonymous tier ~1 req/15s; output is 1024x1024 in img2img mode)."""
+        img_url = self._host_image_url(pil)
+        url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt)
+        headers = {}
+        if self.api_key:
+            headers['Authorization'] = f'Bearer {self.api_key}'
+        last = None
+        for attempt in range(2):
+            r = requests.get(url, params={'model': 'kontext', 'image': img_url,
+                                          'seed': '7'},
+                             headers=headers, timeout=300)
+            if r.ok and 'image' in r.headers.get('content-type', ''):
+                return _from_bytes(r.content)
+            last = RuntimeError(f'HTTP {r.status_code}: {r.text[:200]}')
+            if attempt == 0:
+                time.sleep(15)  # legacy endpoint is flaky (502s) + rate limit
+        raise last
+
     def edit_image(self, pil, prompt):
-        if not self.api_key:
-            raise NotImplementedError(
-                'Pollinations edit needs POLLINATIONS_API_KEY '
-                '(free key at enter.pollinations.ai)')
+        errs = []
+        if self.api_key:
+            try:
+                return self._edit_gen(pil, prompt)
+            except Exception as e:
+                errs.append(f'gen: {str(e)[:250]}')
+        try:
+            return self._edit_legacy(pil, prompt)
+        except Exception as e:
+            errs.append(f'legacy: {type(e).__name__}: {str(e)[:250]}')
+        raise RuntimeError('Pollinations edits failed: ' + ' | '.join(errs))
+
+    def _edit_gen(self, pil, prompt):
         errs = []
         for model in ('kontext', 'black-forest-labs/flux.1-kontext-pro'):
             try:
@@ -484,6 +597,9 @@ class ChainedBackend:
                 self._fails[key] = (fails + 1, now)
                 print(f'[ai] {b.name} failed ({op}): {str(e)[:180]}', flush=True)
                 errs.append(f'{b.name}: {type(e).__name__}: {str(e)[:350]}')
+        if not errs:
+            errs.append('all backends skipped (circuit breaker: failed recently — '
+                        'quota/billing; wait a few minutes and retry)')
         self.last_errors = errs
         raise RuntimeError('All AI backends failed for ' + op + ' -> ' + ' | '.join(errs))
 
@@ -501,15 +617,14 @@ class ChainedBackend:
 
 
 def get_backend(env=None):
-    """Build the chained backend from environment variables."""
+    """Build the chained backend from environment variables.
+
+    Order matters: Kontext (proven free editor, daily ZeroGPU quota) first,
+    then Pollinations (keyless legacy edits / keyed gen edits), then
+    Cloudflare, then HF (currently 402 billing-gated, last resort).
+    """
     env = env or os.environ
     backends = []
-    if env.get('HF_TOKEN'):
-        backends.append(HFBackend(env['HF_TOKEN']))
-    if env.get('CF_ACCOUNT_ID') and env.get('CF_API_TOKEN'):
-        backends.append(CloudflareBackend(env['CF_ACCOUNT_ID'], env['CF_API_TOKEN']))
-    # Kontext space is free; passing HF_TOKEN uses the user's ZeroGPU quota
-    # instead of the very strict anonymous limit.
     try:
         import gradio_client  # noqa: F401
         backends.append(GradioKontextBackend(
@@ -518,4 +633,8 @@ def get_backend(env=None):
     except Exception:
         pass
     backends.append(PollinationsBackend(env.get('POLLINATIONS_API_KEY') or None))
+    if env.get('CF_ACCOUNT_ID') and env.get('CF_API_TOKEN'):
+        backends.append(CloudflareBackend(env['CF_ACCOUNT_ID'], env['CF_API_TOKEN']))
+    if env.get('HF_TOKEN'):
+        backends.append(HFBackend(env['HF_TOKEN']))
     return ChainedBackend(backends)
