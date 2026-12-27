@@ -14,7 +14,7 @@
 ## الذكاء الاصطناعي — مجاني 100% (مكس موديلات، بالترتيب)
 | # | الموديل | شو يسوي | يحتاج مفتاح؟ |
 |---|---------|---------|--------------|
-| 1 | Hugging Face — FLUX.1-schnell + SDXL img2img + BLIP | توليد + **رسم تحريري** + وصف الصور | توكن مجاني |
+| 1 | Hugging Face — SD3-medium img2img + BLIP (SDXL/FLUX اتشالوا من البروفايدر المجاني 410) | توليد + **رسم تحريري** + وصف الصور | توكن مجاني |
 | 2 | Cloudflare Workers AI — SDXL + SD1.5 img2img | توليد + رسم تحريري | حساب مجاني |
 | 3 | Gradio Space — FLUX.1-Kontext-dev | رسم تحريري | **بدون مفتاح** |
 | 4 | Pollinations (flux) | توليد صورة مفهوم (احتياطي) | **بدون مفتاح** |
@@ -36,6 +36,7 @@
   (التوكن العادي Read بيرجع 401/403 من الـrouter الجديد) ← انسخه وضعه في `HF_TOKEN`.
 - **Cloudflare** (اختياري): سجّل مجانًا ← Workers AI ← Get token، وضع `CF_ACCOUNT_ID` و`CF_API_TOKEN`.
   التوكن لازم يكون Account Token بصلاحية Workers AI — لو طلع لك 403 يبقى التوكن ناقص الصلاحية دي.
+- **Pollinations** (اختياري): مفتاح مجاني من [enter.pollinations.ai](https://enter.pollinations.ai) ← حطه في `POLLINATIONS_API_KEY` (بيشغّل رسم التحرير بموديل kontext).
 - **GitHub** (اختياري): يرفع حد الجلب — `GITHUB_TOKEN`.
 
 ### 3) التثبيت والتشغيل
