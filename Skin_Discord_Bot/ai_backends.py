@@ -101,6 +101,33 @@ def _image_from_json(data):
     raise RuntimeError(f'no image found in JSON response: {str(data)[:200]}')
 
 
+def _aligned(src, out):
+    """True if `out` plausibly edits `src` in place (same grey background,
+    same silhouette). Rejects txt2img-style outputs from backends that
+    ignored the input image — those shred when back-projected."""
+    try:
+        import numpy as np
+        s = np.array(src.convert('RGB').resize((256, 256)))
+        o = np.array(out.convert('RGB').resize((256, 256)))
+
+        def bg_fg(a):
+            border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]).reshape(-1, 3)
+            med = np.median(border, axis=0)
+            fg = np.abs(a.astype(int) - med).max(2) > 24
+            return med, fg
+
+        ms, fs = bg_fg(s)
+        mo, fo = bg_fg(o)
+        if np.abs(ms - mo).mean() > 30:
+            return False
+        union = int((fs | fo).sum())
+        if union == 0:
+            return True
+        return float((fs & fo).sum()) / union >= 0.50
+    except Exception:
+        return True  # never block on a checker crash
+
+
 class HFBackend:
     """Hugging Face Inference (router endpoint, free token).
 
@@ -236,15 +263,15 @@ class CloudflareBackend:
             return _from_bytes(r.content)
         return self._result_image(r.json())
 
-    def _run_multipart(self, model, prompt, pil, as_b64=False):
-        """FLUX.2-klein on Workers AI takes multipart form data."""
+    def _run_multipart(self, model, prompt, pil):
+        """FLUX.2-klein on Workers AI: multipart with the reference image in
+        field `input_image_0` (binary), and inputs must be <= 512x512.
+        (Sending it as `image` makes CF silently do txt2img instead!)"""
         auth = {'Authorization': self.headers['Authorization']}
-        files = None
+        img = pil.convert('RGB')
+        img.thumbnail((512, 512))
+        files = {'input_image_0': ('view.png', _to_png_bytes(img), 'image/png')}
         data = {'prompt': prompt, 'width': '1024', 'height': '1024'}
-        if as_b64:
-            data['image'] = base64.b64encode(_to_png_bytes(pil)).decode()
-        else:
-            files = {'image': ('view.png', _to_png_bytes(pil), 'image/png')}
         r = requests.post(f'{self.base}/{model}', headers=auth,
                           files=files, data=data, timeout=300)
         self._check(r)
@@ -262,13 +289,16 @@ class CloudflareBackend:
 
     def edit_image(self, pil, prompt, strength=0.85):
         errs = []
-        for model, as_b64 in (('@cf/black-forest-labs/flux-2-klein-4b', False),
-                              ('@cf/black-forest-labs/flux-2-klein-4b', True),
-                              ('@cf/black-forest-labs/flux-2-klein-9b', False)):
+        for model in ('@cf/black-forest-labs/flux-2-klein-4b',
+                      '@cf/black-forest-labs/flux-2-klein-9b'):
             try:
-                return self._run_multipart(model, prompt, pil, as_b64=as_b64)
+                out = self._run_multipart(model, prompt, pil)
+                if not _aligned(pil, out):
+                    errs.append(f'{model}: unaligned output rejected')
+                    continue
+                return out
             except Exception as e:
-                errs.append(f'{model}({"b64" if as_b64 else "file"}): {str(e)[:220]}')
+                errs.append(f'{model}: {str(e)[:220]}')
         try:
             b64 = base64.b64encode(_to_png_bytes(pil)).decode()
             return self._run('@cf/runwayml/stable-diffusion-v1-5-img2img',
@@ -588,6 +618,11 @@ class ChainedBackend:
                 continue
             try:
                 result = fn(*args)
+                if op == 'edit_image' and args and hasattr(args[0], 'convert'):
+                    if not _aligned(args[0], result):
+                        raise RuntimeError(
+                            'edit rejected: output not aligned with input render '
+                            '(backend may have ignored the image)')
                 self._fails[key] = (0, now)
                 print(f'[ai] {op} ok via {b.name}', flush=True)
                 return result
