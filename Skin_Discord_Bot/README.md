@@ -32,8 +32,10 @@
 
 ### 2) توكنات مجانية (اختيارية لكن الأفضل)
 - **Hugging Face**: [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) ←
-  New token (Read) ← انسخه وضعه في `HF_TOKEN`.
+  **Fine-grained token** وفعّل فيه صلاحية **"Make calls to Inference Providers"**
+  (التوكن العادي Read بيرجع 401/403 من الـrouter الجديد) ← انسخه وضعه في `HF_TOKEN`.
 - **Cloudflare** (اختياري): سجّل مجانًا ← Workers AI ← Get token، وضع `CF_ACCOUNT_ID` و`CF_API_TOKEN`.
+  التوكن لازم يكون Account Token بصلاحية Workers AI — لو طلع لك 403 يبقى التوكن ناقص الصلاحية دي.
 - **GitHub** (اختياري): يرفع حد الجلب — `GITHUB_TOKEN`.
 
 ### 3) التثبيت والتشغيل

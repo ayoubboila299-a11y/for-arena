@@ -602,26 +602,10 @@ def stamp_belt(g, uvmaps, canvas, torso_ids, leg_ids):
     return canvas
 
 
-# ------------------------------------------------------------- concept fallback
-def splat_concept(g, uvmaps, concept_rgb):
-    """Fallback when no img2img backend works: map a generated concept
-    character image onto the UV by 3D position (front/back by normal)."""
-    P, Nn, M = uvmaps.raster_first(list(range(g.isl.max() + 1)))
-    up, dep, lat = P[..., 0], P[..., 1], P[..., 2]
-    umin, umax = g.v[:, 0].min(), g.v[:, 0].max()
-    lmin, lmax = g.v[:, 2].min(), g.v[:, 2].max()
-    h, w = concept_rgb.shape[:2]
-    fx = np.clip((lat - lmin) / max(lmax - lmin, 1e-6), 0, 1) * (w - 1)
-    fy = np.clip((umax - up) / max(umax - umin, 1e-6), 0, 1) * (h - 1)
-    bx = (w - 1) - fx
-    wf = sm(Nn[..., 1], 0.0, 0.25)
-    wb = sm(-Nn[..., 1], 0.0, 0.25)
-    cf = _samp(concept_rgb.astype(np.float32), fx, fy)
-    cb = _samp(concept_rgb.astype(np.float32), bx, fy)
-    wsum = wf + wb + 1e-6
-    out = (cf * wf[..., None] + cb * wb[..., None]) / wsum[..., None]
-    return np.clip(out, 0, 255).astype(np.uint8), M
-
+# NOTE: there is deliberately NO concept-image splat fallback. Mapping a
+# generated character picture onto the UV by 3D position shreds across UV
+# seams (proven failure). If every img2img backend fails, build_skin aborts
+# with the real errors instead of emitting a destroyed texture.
 
 # ------------------------------------------------------------------- previews
 def preview_sheet(g, canvas_rgb):
@@ -693,6 +677,7 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
     paintings = {}
     edits_ok = 0
     edits_tot = 0
+    edit_errors = []
     for part, vdefs in VIEWS_DEF.items():
         ids = parts.get(part, [])
         if not ids:
@@ -704,13 +689,18 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
             log(f'Rendering part {part} ({vname})…')
             view, mask = render_sel(g, bright, yaw, VIEW, VIEW, box, sel)
             prompt = part_prompt(part, vname, outfit)
+            repainted = False
             try:
                 edited = backend.edit_image(Image.fromarray(view), prompt)
                 edited = edited.convert('RGB').resize((VIEW, VIEW), Image.LANCZOS)
                 arr = np.array(edited)
                 edits_ok += 1
+                repainted = True
             except Exception as e:
-                log(f'  edit failed ({vname}): {e} — using original view')
+                msg = f'  edit failed ({vname}): {e} — keeping original view for this part'
+                log(msg)
+                if len(edit_errors) < 4:
+                    edit_errors.append(str(e)[:400])
                 arr = view.copy()
             # repaint strictly inside the silhouette: clean outside + rowfit
             md = cv2.dilate(mask.astype(np.uint8), np.ones((11, 11), np.uint8)) > 0
@@ -729,57 +719,53 @@ def build_skin(dff_bytes, txd_bytes, backend, user_prompt='', ref_image=None,
             if band.any():
                 arr[band] = fillfrom(arr, mask)[band]
             paintings[vname] = (arr.astype(np.float32), mask)
-            log(f'  repainted {vname} ✓')
+            if repainted:
+                log(f'  repainted {vname} ✓')
+            else:
+                log(f'  kept original {vname} ⚠ (AI edit failed)')
 
-    canvas = None
     mode = 'img2img'
-    if edits_tot and edits_ok == 0 and hasattr(backend, 'gen_image'):
-        log('All img2img edits failed — falling back to concept-image splat…')
-        try:
-            concept = backend.gen_image(f'full body character wearing {outfit}, '
-                                        'front view, standing straight, plain grey background')
-            if ref_image is not None:
-                concept = ref_image
-            canvas, _ = splat_concept(g, uvmaps, np.array(concept.convert('RGB')))
-            mode = 'concept-splat'
-        except Exception as e:
-            log(f'Concept fallback failed: {e}')
-            canvas = None
-    if canvas is None:
-        log('Back-projecting paintings onto UV…')
-        G = np.zeros((SH, SW, 3), np.float32)
-        GC = np.zeros((SH, SW), np.float32)
-        z0_head = float(np.median(g.v[:, 2]))
-        for part, vdefs in VIEWS_DEF.items():
-            ids = parts.get(part, [])
-            if not ids:
-                continue
-            views = []
-            for vname, yaw, kind in vdefs:
-                if vname in paintings:
-                    box = part_box(g, ids)
-                    views.append((vname, yaw, box, kind))
-            if not views:
-                continue
-            acc, cnt = part_accumulate(g, uvmaps, ids, views, paintings,
-                                       mir=(part == 'HEAD'), z0=z0_head)
-            hit = cnt > 0
-            G[hit] += acc[hit] / cnt[hit][..., None]
-            GC[hit] += 1
-        V = GC > 0
-        canvas = np.full((SH, SW, 3), 16, np.float32)
-        canvas[V] = G[V] / GC[V][..., None]
-        # union fill for uncovered texels inside islands
-        _, _, Mu = uvmaps.raster_first(list(range(g.isl.max() + 1)))
-        inv = Mu & ~V
-        if inv.any() and V.any():
-            canvas[inv] = fillfrom(np.clip(canvas, 0, 255), V)[inv]
-        canvas = np.clip(canvas, 0, 255).astype(np.uint8)
-        canvas[~Mu] = (16, 15, 14)
-    else:
-        _, _, Mu = uvmaps.raster_first(list(range(g.isl.max() + 1)))
-        canvas = canvas.astype(np.uint8)
-        canvas[~Mu] = (16, 15, 14)
+    if edits_ok == 0:
+        # Abort honestly: no design was painted. NEVER splat a concept image
+        # onto the UV (it shreds across seams). Surface the backend errors so
+        # the user can fix keys/network instead of receiving a broken TXD.
+        raise RuntimeError(
+            'كل باك-إندات الرسم فشلت — مفيش تصميم اتعمل. الأسباب: ' +
+            ' | '.join(edit_errors[:1]) +
+            ' — جرّب تاني بعدين، أو راجع HF_TOKEN (محتاج صلاحية '
+            '"Make calls to Inference Providers") وإعدادات Cloudflare.')
+    if edits_ok < edits_tot:
+        log(f'⚠ {edits_tot - edits_ok}/{edits_tot} views kept original (AI edit failed for them)')
+    log('Back-projecting paintings onto UV…')
+    G = np.zeros((SH, SW, 3), np.float32)
+    GC = np.zeros((SH, SW), np.float32)
+    z0_head = float(np.median(g.v[:, 2]))
+    for part, vdefs in VIEWS_DEF.items():
+        ids = parts.get(part, [])
+        if not ids:
+            continue
+        views = []
+        for vname, yaw, kind in vdefs:
+            if vname in paintings:
+                box = part_box(g, ids)
+                views.append((vname, yaw, box, kind))
+        if not views:
+            continue
+        acc, cnt = part_accumulate(g, uvmaps, ids, views, paintings,
+                                   mir=(part == 'HEAD'), z0=z0_head)
+        hit = cnt > 0
+        G[hit] += acc[hit] / cnt[hit][..., None]
+        GC[hit] += 1
+    V = GC > 0
+    canvas = np.full((SH, SW, 3), 16, np.float32)
+    canvas[V] = G[V] / GC[V][..., None]
+    # union fill for uncovered texels inside islands
+    _, _, Mu = uvmaps.raster_first(list(range(g.isl.max() + 1)))
+    inv = Mu & ~V
+    if inv.any() and V.any():
+        canvas[inv] = fillfrom(np.clip(canvas, 0, 255), V)[inv]
+    canvas = np.clip(canvas, 0, 255).astype(np.uint8)
+    canvas[~Mu] = (16, 15, 14)
 
     # optional belt (only when asked)
     belt_kw = ('belt' in outfit.lower()) or ('حزام' in outfit) or ('belts' in outfit.lower())
