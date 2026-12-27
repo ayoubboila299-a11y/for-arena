@@ -18,7 +18,6 @@ import asyncio
 import io
 import os
 import traceback
-from typing import Annotated
 
 import discord
 from discord import app_commands
@@ -81,10 +80,13 @@ async def aistatus(interaction: discord.Interaction):
     source='مصدر الملفات: kewka (افتراضي) أو fpbot أو owner/repo',
 )
 async def skin_cmd(interaction: discord.Interaction,
-                   id: Annotated[int, app_commands.Range(0, 311)],
+                   id: int,
                    prompt: str = None,
                    image: discord.Attachment = None, source: str = 'kewka'):
     await interaction.response.defer(thinking=True)
+    if not (0 <= id <= 311):
+        await interaction.followup.send('❌ رقم السكن لازم يكون بين 0 و 311.')
+        return
     progress_msg = await interaction.followup.send('⏳ جاري العمل على السكن…')
 
     state = {'last': ''}
