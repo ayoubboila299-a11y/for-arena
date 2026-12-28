@@ -838,10 +838,25 @@ def part_prompt(part, vname, outfit):
     side = {'f': 'front view', 'b': 'back view', 's': 'side profile view'}.get(vname[-1], 'view')
     head_extra = ''
     if part == 'HEAD':
-        head_extra = (' Cover the whole head as described; keep both eyes natural and visible '
-                      'exactly where they are in the original if the outfit has face covering.')
+        low = outfit.lower()
+        wants_cover = any(k in low for k in
+                          ('mask', 'balaclava', 'veil', 'قناع', 'برقع', 'كمامة', 'لثام'))
+        if wants_cover:
+            head_extra = (' Cover the whole head as described; keep both eyes natural and visible '
+                          'exactly where they are in the original.')
+        else:
+            head_extra = (' Keep the bare natural face exactly as in the original: same skin, '
+                          'eyes, eyebrows, nose, mouth and ears — do NOT add any mask, '
+                          'balaclava or face covering. Keep natural hair.')
+    part_extra = {
+        'ARMS': (' Change only the sleeves/clothing on the arms. Keep hands and '
+                 'forearms skin natural; do not apply trousers/jeans material to the arms.'),
+        'LEGS': (' Change only the trousers/shorts on the legs. Legs end at the '
+                 'ankles; keep shoes and feet in their original colors.'),
+        'TORSO': ' Change only the upper garment on the torso.',
+    }.get(part, '')
     return (f'Edit the first image ({side} of a game character {part.lower()}). '
-            f'Repaint ONLY inside the existing silhouette as: {outfit}.{head_extra} '
+            f'Repaint ONLY inside the existing silhouette as: {outfit}.{head_extra}{part_extra} '
             'Keep the exact same silhouette outline, size, position and the same flat grey '
             'background. Photorealistic game texture painting, soft even studio lighting, '
             'sharp fabric detail. Do not change the background colour.')

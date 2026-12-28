@@ -5,9 +5,9 @@ Order (best first):
   1. Gradio Space FLUX.1-Kontext-dev - img2img editing (endpoint auto-
      discovered). Uses the HF token's ZeroGPU quota when HF_TOKEN is set;
      the daily quota can run out mid-run, hence the fallbacks below.
-  2. Pollinations                - legacy keyless kontext img2img
-     (image.pollinations.ai, needs a public URL for the view) and, with a
-     free API key, gen.pollinations.ai/v1/images/edits.
+  2. Pollinations                - gen.pollinations.ai/v1/images/edits
+     (kontext) with a free API key + balance; legacy keyless txt2img.
+     (The legacy keyless kontext img2img was removed by Pollinations.)
   3. Cloudflare Workers AI       - FLUX.2-klein-4b img2img (multipart),
      SD1.5 img2img JSON.
   4. Hugging Face Inference      - SD3-medium via the router; currently
@@ -476,79 +476,15 @@ class PollinationsBackend:
         r.raise_for_status()
         return _from_bytes(r.content)
 
-    def _host_image_url(self, pil):
-        """Upload the view png to a free host, return its public URL
-        (the legacy Pollinations img2img endpoint takes image URLs)."""
-        data = _to_png_bytes(pil)
-        # 1) Pollinations media upload
-        try:
-            r = requests.post('https://media.pollinations.ai/upload',
-                              files={'file': ('view.png', data, 'image/png')},
-                              timeout=120)
-            if r.ok:
-                url = None
-                try:
-                    j = r.json()
-                    stack = [j]
-                    while stack and not url:
-                        cur = stack.pop()
-                        if isinstance(cur, dict):
-                            for k in ('url', 'link', 'path'):
-                                if isinstance(cur.get(k), str) and cur[k].startswith('http'):
-                                    url = cur[k]; break
-                            stack.extend(cur.values())
-                        elif isinstance(cur, list):
-                            stack.extend(cur)
-                except Exception:
-                    txt = r.text.strip()
-                    url = txt if txt.startswith('http') else None
-                if url:
-                    return url
-        except Exception:
-            pass
-        # 2) Catbox anonymous upload (returns plain-text URL)
-        r = requests.post('https://catbox.moe/user/api.php',
-                          data={'reqtype': 'fileupload'},
-                          files={'fileToUpload': ('view.png', data, 'image/png')},
-                          timeout=180)
-        r.raise_for_status()
-        url = r.text.strip()
-        if url.startswith('http'):
-            return url
-        raise RuntimeError(f'image host upload failed: {r.text[:200]}')
-
-    def _edit_legacy(self, pil, prompt):
-        """Keyless: GET image.pollinations.ai/prompt/...?model=kontext&image=<url>
-        (anonymous tier ~1 req/15s; output is 1024x1024 in img2img mode)."""
-        img_url = self._host_image_url(pil)
-        url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt)
-        headers = {}
-        if self.api_key:
-            headers['Authorization'] = f'Bearer {self.api_key}'
-        last = None
-        for attempt in range(2):
-            r = requests.get(url, params={'model': 'kontext', 'image': img_url,
-                                          'seed': '7'},
-                             headers=headers, timeout=300)
-            if r.ok and 'image' in r.headers.get('content-type', ''):
-                return _from_bytes(r.content)
-            last = RuntimeError(f'HTTP {r.status_code}: {r.text[:200]}')
-            if attempt == 0:
-                time.sleep(15)  # legacy endpoint is flaky (502s) + rate limit
-        raise last
-
     def edit_image(self, pil, prompt):
-        errs = []
-        if self.api_key:
-            try:
-                return self._edit_gen(pil, prompt)
-            except Exception as e:
-                errs.append(f'gen: {str(e)[:250]}')
-        try:
-            return self._edit_legacy(pil, prompt)
-        except Exception as e:
-            errs.append(f'legacy: {type(e).__name__}: {str(e)[:250]}')
-        raise RuntimeError('Pollinations edits failed: ' + ' | '.join(errs))
+        # NOTE: the legacy keyless kontext img2img endpoint was removed by
+        # Pollinations (403 "kontext isn't part of the Classic API"), so
+        # editing now requires the keyed gen endpoint (needs balance).
+        if not self.api_key:
+            raise NotImplementedError(
+                'Pollinations edit needs POLLINATIONS_API_KEY with balance '
+                '(legacy keyless kontext img2img was removed)')
+        return self._edit_gen(pil, prompt)
 
     def _edit_gen(self, pil, prompt):
         errs = []
@@ -662,9 +598,19 @@ def get_backend(env=None):
     backends = []
     try:
         import gradio_client  # noqa: F401
-        backends.append(GradioKontextBackend(
-            env.get('GRADIO_KONTEXT_SPACE', 'black-forest-labs/FLUX.1-Kontext-dev'),
-            hf_token=env.get('HF_TOKEN') or None))
+        main_space = env.get('GRADIO_KONTEXT_SPACE', 'black-forest-labs/FLUX.1-Kontext-dev')
+        backends.append(GradioKontextBackend(main_space,
+                                             hf_token=env.get('HF_TOKEN') or None))
+        # Mirror spaces (same app, separate queues/limits) as fallbacks when
+        # the official space errors out (congestion or space-level limits).
+        mirrors = [x.strip() for x in env.get(
+            'GRADIO_KONTEXT_MIRRORS', 'akhaliq/FLUX.1-Kontext-dev').split(',') if x.strip()]
+        for sp in mirrors:
+            if sp == main_space:
+                continue
+            b = GradioKontextBackend(sp, hf_token=env.get('HF_TOKEN') or None)
+            b.name = f'gradio-kontext@{sp}'
+            backends.append(b)
     except Exception:
         pass
     backends.append(PollinationsBackend(env.get('POLLINATIONS_API_KEY') or None))
