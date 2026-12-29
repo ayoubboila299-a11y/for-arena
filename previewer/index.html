@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بريفيور سكن 120 — السيسي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #2b3245 0%, #14171f 55%, #0b0d12 100%);
+    color: #e8ecf3; min-height: 100vh; padding: 24px 16px 48px;
+  }
+  header { text-align: center; margin-bottom: 18px; }
+  header h1 { font-size: clamp(24px, 4vw, 40px); font-weight: 800; letter-spacing: .5px; }
+  header h1 .gold { color: #e8c15a; }
+  header p { color: #9aa5b8; margin-top: 6px; font-size: 15px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .stage {
+    background: #10131a; border: 1px solid #262d3d; border-radius: 18px;
+    padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  }
+  .stage .screen {
+    background: #44403c; border-radius: 12px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; min-height: 420px;
+  }
+  .stage img#main { max-width: 100%; max-height: 640px; display: block; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .tabs button {
+    background: #1c2230; color: #cfd8e6; border: 1px solid #2e3850; border-radius: 999px;
+    padding: 9px 18px; font-size: 15px; cursor: pointer; transition: all .15s;
+  }
+  .tabs button:hover { background: #27324a; }
+  .tabs button.active { background: #e8c15a; color: #191510; border-color: #e8c15a; font-weight: 700; }
+  .tex { margin-top: 22px; }
+  .tex h2 { font-size: 18px; margin-bottom: 10px; color: #e8c15a; }
+  .tex img { width: 100%; border-radius: 12px; border: 1px solid #262d3d; cursor: zoom-in; }
+  .tex img.zoomed { cursor: zoom-out; }
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; margin-top: 22px; }
+  .dl {
+    background: #1c2230; border: 1px solid #2e3850; border-radius: 14px; padding: 16px;
+    text-decoration: none; color: #e8ecf3; transition: all .15s; display: block;
+  }
+  .dl:hover { background: #27324a; transform: translateY(-2px); }
+  .dl .t { font-weight: 700; font-size: 16px; }
+  .dl .s { color: #9aa5b8; font-size: 13px; margin-top: 4px; }
+  .dl .b { color: #e8c15a; font-size: 13px; margin-top: 8px; font-weight: 700; }
+  footer { text-align: center; color: #667085; font-size: 13px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>معاينة سكن <span class="gold">120</span> — السيسي</h1>
+  <p>بدلة رسمية عادية &nbsp;•&nbsp; وجه بخط شعر متراجع وحواجب صارمة &nbsp;•&nbsp; ID: triboss</p>
+</header>
+<div class="wrap">
+  <div class="stage">
+    <div class="screen"><img id="main" src="../Skin_120_Sisi/preview.gif" alt="معاينة السكن"></div>
+    <div class="tabs">
+      <button data-src="../Skin_120_Sisi/preview.gif" class="active">🔄 تدوير 360°</button>
+      <button data-src="view_front.jpg">أمامي</button>
+      <button data-src="view_back.jpg">خلفي</button>
+      <button data-src="view_side.jpg">جانبي</button>
+      <button data-src="view_face.jpg">الوجه عن قرب</button>
+      <button data-src="view_headpanel.jpg">الرأس والكتفين</button>
+    </div>
+  </div>
+
+  <div class="tex">
+    <h2>🎨 التصميم الكامل (اضغط للتكبير)</h2>
+    <img id="design" src="../Skin_120_Sisi/triboss_sisi_2048.png" alt="تصميم السكن">
+  </div>
+
+  <div class="downloads">
+    <a class="dl" href="../Skin_120_Sisi.zip" download>
+      <div class="t">📦 الحزمة الكاملة (ZIP)</div>
+      <div class="s">كل الملفات في أرشيف واحد</div>
+      <div class="b">2.9 MB — تحميل</div>
+    </a>
+    <a class="dl" href="../Skin_120_Sisi/triboss.txd" download>
+      <div class="t">🎮 TXD ‏2048</div>
+      <div class="s">الجودة الكاملة للسيرفر</div>
+      <div class="b">1.4 MB — تحميل</div>
+    </a>
+    <a class="dl" href="../Skin_120_Sisi/1024/triboss.txd" download>
+      <div class="t">🎮 TXD ‏1024</div>
+      <div class="s">أخف للسيرفرات المزدحمة</div>
+      <div class="b">350 KB — تحميل</div>
+    </a>
+    <a class="dl" href="../Skin_120_Sisi/preview.gif" download>
+      <div class="t">🔄 المعاينة المتحركة</div>
+      <div class="s">GIF — تدوير 360°</div>
+      <div class="b">754 KB — تحميل</div>
+    </a>
+  </div>
+
+  <footer>سكن ID 120 (triboss) — عبد الفتاح السيسي &nbsp;•&nbsp; صُنع بأدوات البوت اليدوية</footer>
+</div>
+<script>
+  const main = document.getElementById('main');
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      main.src = btn.dataset.src;
+    });
+  });
+  const design = document.getElementById('design');
+  design.addEventListener('click', () => design.classList.toggle('zoomed'));
+  design.addEventListener('load', () => {
+    design.style.maxHeight = design.classList.contains('zoomed') ? 'none' : '420px';
+    design.style.objectFit = 'cover';
+  });
+  design.addEventListener('click', () => {
+    const z = design.classList.contains('zoomed');
+    design.style.maxHeight = z ? 'none' : '420px';
+    design.style.objectFit = z ? 'contain' : 'cover';
+  });
+</script>
+</body>
+</html>
