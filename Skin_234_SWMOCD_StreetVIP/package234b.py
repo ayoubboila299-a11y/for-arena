@@ -9,7 +9,7 @@ W='/tmp/work_234'
 PKG='/home/user/for-arena/Skin_234_SWMOCD_StreetVIP'
 os.makedirs(f'{PKG}/1024',exist_ok=True)
 g=se.load_geometry(open('/tmp/slim/swmocd.dff','rb').read())
-T=np.clip(np.load(f'{W}/canvas234_finalV15.npy'),0,255).astype(np.uint8)
+T=np.clip(np.load(f'{W}/canvas234_finalV21.npy'),0,255).astype(np.uint8)
 img=Image.fromarray(T)
 img.save(f'{PKG}/234_swmocd_2048.png')
 template=open('/home/user/for-arena/Skin_Discord_Bot/template144.bin','rb').read()
@@ -33,7 +33,7 @@ ft=se.render(g,T,0,720,640,(0.0,-0.88,0.52),ss=2,bg=BG)
 sheet=np.vstack([np.hstack([fs,bs,ss]),np.hstack([hd,ft])])
 Image.fromarray(sheet).save(f'{PKG}/preview.jpg',quality=90)
 print('preview',sheet.shape)
-for s in ['design234g.py','design234h.py','design234i.py','design234j.py','design234k.py','design234m.py','design234n.py','fix234c.py','package234b.py']:
+for s in ['design234g.py','design234h.py','design234i.py','design234j.py','design234k.py','design234m.py','design234n.py','design234o.py','design234p.py','design234q.py','design234r.py','design234s.py','fix234c.py','package234b.py']:
     p=f'{W}/{s}'
     if os.path.exists(p): shutil.copy(p,f'{PKG}/{s}'); print('copied',s)
 with zipfile.ZipFile(f'{PKG}/Skin_234_SWMOCD_StreetVIP.zip','w',zipfile.ZIP_DEFLATED) as z:
